@@ -92,10 +92,10 @@ Pick the official Next.js library ID, then run `npx ctx7@latest docs` with the s
 ```bash
 scaffold_dir=$(mktemp -d)
 npx create-next-app@latest "$scaffold_dir/app" --typescript --tailwind --eslint --app --src-dir --import-alias '@/*' --use-npm --yes
-cp -a "$scaffold_dir/app/." .
+find "$scaffold_dir/app" -mindepth 1 -maxdepth 1 ! -name .git -exec cp -a {} . \;
 ```
 
-Before copying, confirm the generated tree has no `docs/` directory. Preserve `.git` and all existing documentation.
+Before copying, confirm the generated tree has no `docs/` directory. The filtered copy preserves this repository's `.git` and all existing documentation.
 
 - [ ] **Step 3: Install runtime and test dependencies**
 
