@@ -79,21 +79,58 @@
 .heroLayer,
 .heroShade {
   position: absolute;
-  inset: -14.3% 0;
-  width: 100%;
-  height: 128.6%;
+  max-width: none;
   object-fit: cover;
   will-change: transform;
 }
 
-.heroBack { z-index: 0; }
-.heroSky { z-index: 1; }
+.heroBack,
+.heroFront,
+.heroFrontOver {
+  inset: -14.3%;
+  width: 128.6%;
+  height: 128.6%;
+}
+
+.heroBack { z-index: 4; }
+
+.heroSky {
+  inset: 0 -6.67% auto;
+  z-index: 0;
+  width: 113.34%;
+  height: 200%;
+}
+
 .heroFront { z-index: 3; }
-.heroKnob { z-index: 4; }
-.heroFrontOver { z-index: 5; }
+
+.heroKnob {
+  position: absolute;
+  top: 13.35%;
+  left: 50%;
+  z-index: 5;
+  width: 30.47%;
+  max-width: none;
+  transform: translateX(-50%);
+  clip-path: ellipse(29% 38% at 50% 50%);
+}
+
+.heroFrontOver { z-index: 6; }
+
+.heroWindowLogo {
+  position: absolute;
+  top: 47.5%;
+  left: 50%;
+  z-index: 7;
+  width: min(16vw, 238px);
+  color: #fff;
+  transform: translate(-50%, -50%);
+}
 
 .heroShade {
+  inset: 0;
   z-index: 2;
+  width: 100%;
+  height: 100%;
   background: radial-gradient(circle at 50% 48%, transparent 16%, rgb(26 18 13 / 10%) 38%, rgb(18 12 8 / 38%) 100%);
 }
 
@@ -500,9 +537,18 @@
 
 .benefitCard p {
   max-width: 520px;
+  max-height: 0;
   overflow: hidden;
+  margin: 0;
+  opacity: 0;
   font-size: 13px;
   line-height: 1.32;
+  transition: max-height .55s cubic-bezier(.22,1,.36,1), opacity .35s ease;
+}
+
+.benefitCard[data-active="true"] p {
+  max-height: 190px;
+  opacity: 1;
 }
 
 .benefitInlineImage {
@@ -949,6 +995,15 @@
     height: 100%;
   }
 
+  .heroKnob {
+    top: 6.5%;
+    width: 72%;
+  }
+
+  .heroWindowLogo {
+    width: 34vw;
+  }
+
   .bookingButton {
     bottom: max(18px, env(safe-area-inset-bottom));
     padding-left: 18px;
@@ -1061,7 +1116,9 @@
   }
 
   .benefitCard p {
+    max-height: none;
     margin-bottom: 24px;
+    opacity: 1;
   }
 
   .benefitMedia {

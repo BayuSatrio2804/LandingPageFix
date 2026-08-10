@@ -8,5 +8,12 @@ it("keeps every benefit in the document", () => {
   for (const benefit of siteContent.benefits) {
     expect(screen.getByRole("heading", { name: benefit.title })).toBeInTheDocument();
   }
-});
 
+  expect(screen.getByRole("heading", { name: "Pets" }).closest("article")).toHaveAttribute(
+    "data-active",
+    "true",
+  );
+  expect(
+    screen.getByRole("heading", { name: "24/7 availability" }).closest("article"),
+  ).toHaveAttribute("data-active", "false");
+});

@@ -3,7 +3,7 @@
 import { useLayoutEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { PlaneIcon } from "@/components/icons";
+import { LogoWordmark, PlaneIcon } from "@/components/icons";
 import { LottieMark } from "@/components/lottie/LottieMark";
 import type { SiteContent } from "@/types/site";
 import styles from "@/components/experience/experience.module.css";
@@ -43,8 +43,9 @@ export function HeroJourney({ content, onBook }: HeroJourneyProps) {
         <img data-hero-sky className={styles.heroLayer + " " + styles.heroSky} src="/assets/hero/sky-hero.webp" alt="" />
         <div className={styles.heroShade} />
         <img data-hero-front className={styles.heroLayer + " " + styles.heroFront} src="/assets/hero/hero-front.webp" alt="jet window" />
-        <img className={styles.heroLayer + " " + styles.heroKnob} src="/assets/hero/window-knob.webp" alt="" />
+        <img className={styles.heroKnob} src="/assets/hero/window-knob.webp" alt="" />
         <img data-hero-over className={styles.heroLayer + " " + styles.heroFrontOver} src="/assets/hero/hero-front-over.webp" alt="" />
+        <LogoWordmark className={styles.heroWindowLogo} />
         <h1 data-hero-left className={styles.heroTitle + " " + styles.heroTitleLeft}>{content.leftTitle}</h1>
         <h2 data-hero-right className={styles.heroTitle + " " + styles.heroTitleRight}>{content.rightTitle}</h2>
         <div data-hero-support className={styles.heroSupport}>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { AmbientLight } from "three";
 import styles from "@/components/experience/experience.module.css";
 
@@ -9,24 +9,36 @@ export interface JetGlobeProps {
   fallbackSrc?: string;
 }
 
+const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
+
+function subscribeToReducedMotion(onStoreChange: () => void) {
+  const media = window.matchMedia(reducedMotionQuery);
+  media.addEventListener("change", onStoreChange);
+  return () => media.removeEventListener("change", onStoreChange);
+}
+
+function getReducedMotionSnapshot() {
+  return window.matchMedia(reducedMotionQuery).matches;
+}
+
 export function JetGlobe({
   reducedMotion = false,
   fallbackSrc = "/assets/global/globe.webp",
 }: JetGlobeProps) {
   const container = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(false);
-  const [staticMode, setStaticMode] = useState(reducedMotion);
+  const mediaReduced = useSyncExternalStore(
+    subscribeToReducedMotion,
+    getReducedMotionSnapshot,
+    () => false,
+  );
+  const staticMode = reducedMotion || mediaReduced;
 
   useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (reducedMotion || media.matches) {
-      setStaticMode(true);
-      return;
-    }
-    setStaticMode(false);
+    if (staticMode) return;
     if (!container.current) return;
     if (!("WebGLRenderingContext" in window)) {
-      setFailed(true);
+      queueMicrotask(() => setFailed(true));
       return;
     }
 
@@ -81,11 +93,18 @@ export function JetGlobe({
       destroy?.();
       observer?.disconnect();
     };
-  }, [reducedMotion]);
+  }, [staticMode]);
 
   if (staticMode || failed) {
     return <img className={styles.globeFallback} src={fallbackSrc} alt="Global flight network" />;
   }
 
-  return <div ref={container} className={styles.globeCanvas} aria-label="Interactive global flight network" />;
+  return (
+    <div
+      ref={container}
+      className={styles.globeCanvas}
+      role="img"
+      aria-label="Interactive global flight network"
+    />
+  );
 }

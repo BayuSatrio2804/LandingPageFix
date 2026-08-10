@@ -6,10 +6,11 @@ import type { SiteContent } from "@/types/site";
 import styles from "@/components/experience/experience.module.css";
 
 export function FlightDataStrip({ content }: { content: SiteContent["flightData"] }) {
-  const [time, setTime] = useState(() => formatDubaiTime(new Date()));
+  const [time, setTime] = useState("--:--");
 
   useEffect(() => {
     const update = () => setTime(formatDubaiTime(new Date()));
+    update();
     const interval = window.setInterval(update, 60_000);
     return () => window.clearInterval(interval);
   }, []);
@@ -24,4 +25,3 @@ export function FlightDataStrip({ content }: { content: SiteContent["flightData"
     </section>
   );
 }
-
