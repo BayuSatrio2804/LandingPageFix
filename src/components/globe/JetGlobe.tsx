@@ -15,9 +15,16 @@ export function JetGlobe({
 }: JetGlobeProps) {
   const container = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(false);
+  const [staticMode, setStaticMode] = useState(reducedMotion);
 
   useEffect(() => {
-    if (reducedMotion || !container.current) return;
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (reducedMotion || media.matches) {
+      setStaticMode(true);
+      return;
+    }
+    setStaticMode(false);
+    if (!container.current) return;
     if (!("WebGLRenderingContext" in window)) {
       setFailed(true);
       return;
@@ -76,7 +83,7 @@ export function JetGlobe({
     };
   }, [reducedMotion]);
 
-  if (reducedMotion || failed) {
+  if (staticMode || failed) {
     return <img className={styles.globeFallback} src={fallbackSrc} alt="Global flight network" />;
   }
 
