@@ -1,7 +1,6 @@
+import { HomeExperience } from "@/components/experience/HomeExperience";
+import { siteContent } from "@/content/site-content";
+
 export default function Home() {
-  return (
-    <main data-barba="container" data-barba-namespace="home">
-      Jesko Jets
-    </main>
-  );
+  return <HomeExperience content={siteContent} />;
 }
