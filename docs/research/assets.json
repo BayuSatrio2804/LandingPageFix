@@ -1,0 +1,292 @@
+[
+  {
+    "url": "https://cdn.prod.website-files.com/68b57ef5ef86011d9b251e8e/68d9ddb4432de688d8f96eb1_img_hero-front-over.webp",
+    "kind": "image",
+    "width": 2160,
+    "height": 1080,
+    "alt": "",
+    "section": "hero",
+    "layer": "front-overlay",
+    "localPath": "public/assets/hero/hero-front-over.webp"
+  },
+  {
+    "url": "https://cdn.prod.website-files.com/68b57ef5ef86011d9b251e8e/68d9dfe10f1c8a1d719c1e63_917d8b944f7f57b7fbe3969bf2719a2e_img_hero-front.webp",
+    "kind": "image",
+    "width": 5000,
+    "height": 2500,
+    "alt": "jet window",
+    "section": "hero",
+    "layer": "window-frame",
+    "localPath": "public/assets/hero/hero-front.webp"
+  },
+  {
+    "url": "https://cdn.prod.website-files.com/68b57ef5ef86011d9b251e8e/68d27a91bc0bf516a17a3f69_img_hero-back.webp",
+    "kind": "image",
+    "width": 4320,
+    "height": 2160,
+    "alt": "",
+    "section": "hero",
+    "layer": "cabin-back",
+    "localPath": "public/assets/hero/hero-back.webp"
+  },
+  {
+    "url": "https://cdn.prod.website-files.com/68b57ef5ef86011d9b251e8e/68d9d827d5233a3ae348505b_img_window-knob-2.webp",
+    "kind": "image",
+    "width": 1440,
+    "height": 260,
+    "alt": "",
+    "section": "hero",
+    "layer": "window-knob-top",
+    "localPath": "public/assets/hero/window-knob-2.webp"
+  },
+  {
+    "url": "https://cdn.prod.website-files.com/68b57ef5ef86011d9b251e8e/68d9d1aae1383a58699853ed_img_window-knob.webp",
+    "kind": "image",
+    "width": 1440,
+    "height": 260,
+    "alt": "",
+    "section": "hero",
+    "layer": "window-knob-bottom",
+    "localPath": "public/assets/hero/window-knob.webp"
+  },
+  {
+    "url": "https://cdn.prod.website-files.com/68b57ef5ef86011d9b251e8e/68bf31df0eb6b62331d8e35a_9557f7de34f540aa715092b1bcdbbf57_img_sky-hero.webp",
+    "kind": "image",
+    "width": 2240,
+    "height": 2240,
+    "alt": "view from the airplane window",
+    "section": "hero",
+    "layer": "sky",
+    "localPath": "public/assets/hero/sky-hero.webp"
+  },
+  {
+    "url": "https://cdn.prod.website-files.com/68b57ef5ef86011d9b251e8e/68ee74b1f45fbfb23fb6405a_clouds.webp",
+    "kind": "image",
+    "width": 2800,
+    "height": 380,
+    "alt": "",
+    "section": "about",
+    "layer": "clouds",
+    "localPath": "public/assets/about/clouds.webp"
+  },
+  {
+    "url": "https://cdn.prod.website-files.com/68b57ef5ef86011d9b251e8e/68bf3a7535c381d724ba24f3_3d4cd5b30d8e5eb5ac2c6f3736aef35b_img_sky-about.avif",
+    "kind": "image",
+    "width": 2000,
+    "height": 4000,
+    "alt": "",
+    "section": "about",
+    "layer": "sky",
+    "localPath": "public/assets/about/sky-about.avif"
+  },
+  {
+    "url": "https://cdn.prod.website-files.com/68b57ef5ef86011d9b251e8e/69834ca922d650666343a7a4_img_jet.webp",
+    "kind": "image",
+    "width": 2160,
+    "height": 2400,
+    "alt": "Jet gulfstream 650ER",
+    "section": "fleet",
+    "layer": "aircraft",
+    "localPath": "public/assets/fleet/gulfstream-650er.webp"
+  },
+  {
+    "url": "https://cdn.prod.website-files.com/68b57ef5ef86011d9b251e8e/68d9baf6224ae03a0c240aad_img_jet-blue-print.avif",
+    "kind": "image",
+    "width": 1056,
+    "height": 1416,
+    "alt": "Blueprint layout of a private jet interior showing seats, a bed, tables, and sinks.",
+    "section": "fleet",
+    "layer": "blueprint-desktop",
+    "localPath": "public/assets/fleet/blueprint-desktop.avif"
+  },
+  {
+    "url": "https://cdn.prod.website-files.com/68b57ef5ef86011d9b251e8e/68d9bcdd5313e51b91eb59c9_img_m_jet-blue-print.avif",
+    "kind": "image",
+    "width": 1056,
+    "height": 1416,
+    "alt": "Blueprint layout of a private jet interior showing seats, a bed, tables, and sinks.",
+    "section": "fleet",
+    "layer": "blueprint-mobile",
+    "localPath": "public/assets/fleet/blueprint-mobile.avif"
+  },
+  {
+    "url": "https://cdn.prod.website-files.com/68b57ef5ef86011d9b251e8e/68d2848350faf5950722f429_27f88c3ef4cd2a080649df767f1949a6_blueprint-mask.webp",
+    "kind": "image",
+    "section": "fleet",
+    "layer": "blueprint-mask",
+    "localPath": "public/assets/fleet/blueprint-mask.webp"
+  },
+  {
+    "url": "https://cdn.prod.website-files.com/68b5ebb0b83342b0b2bbd5ee/68d9a3daa04c725a21d89d3f_img_benefits-2.webp",
+    "kind": "image",
+    "width": 1248,
+    "height": 2229,
+    "alt": "Pets",
+    "section": "benefits",
+    "layer": "pets",
+    "localPath": "public/assets/benefits/pets.webp"
+  },
+  {
+    "url": "https://cdn.prod.website-files.com/68b5ebb0b83342b0b2bbd5ee/68d9a43945c6f790cee01dd3_img_benefits-3.webp",
+    "kind": "image",
+    "width": 2048,
+    "height": 3656,
+    "alt": "24/7 availability",
+    "section": "benefits",
+    "layer": "availability",
+    "localPath": "public/assets/benefits/availability.webp"
+  },
+  {
+    "url": "https://cdn.prod.website-files.com/68b5ebb0b83342b0b2bbd5ee/68e923fd81c2d3933a1661f7_img_benefit-3.webp",
+    "kind": "image",
+    "width": 1056,
+    "height": 1416,
+    "alt": "Onboard services",
+    "section": "benefits",
+    "layer": "onboard-services",
+    "localPath": "public/assets/benefits/onboard-services.webp"
+  },
+  {
+    "url": "https://cdn.prod.website-files.com/68b5ebb0b83342b0b2bbd5ee/68e9240bc0c8bd03a98e8c97_img_benefit-4.webp",
+    "kind": "image",
+    "width": 1056,
+    "height": 1416,
+    "alt": "Efficient",
+    "section": "benefits",
+    "layer": "efficient",
+    "localPath": "public/assets/benefits/efficient.webp"
+  },
+  {
+    "url": "https://cdn.prod.website-files.com/68b57ef5ef86011d9b251e8e/68b964263e6bec5732882c2d_569e84cc4860d163d99dd3d99d2396c9_Globe.webp",
+    "kind": "image",
+    "width": 1056,
+    "height": 1056,
+    "alt": "globe",
+    "section": "global",
+    "layer": "mobile-fallback",
+    "localPath": "public/assets/global/globe.webp"
+  },
+  {
+    "url": "https://cdn.prod.website-files.com/68b57ef5ef86011d9b251e8e/68b9c8b02b4d94941ab5dd65_8d74fa6a469abb5d06077c53b4b94ebd_globe-mask.webp",
+    "kind": "image",
+    "section": "global",
+    "layer": "globe-mask",
+    "localPath": "public/assets/global/globe-mask.webp"
+  },
+  {
+    "url": "https://cdn.prod.website-files.com/68b57ef5ef86011d9b251e8e/68ba0382a28da03b24642636_globe-map.svg",
+    "kind": "svg",
+    "section": "global",
+    "layer": "globe-map",
+    "localPath": "public/assets/global/globe-map.svg"
+  },
+  {
+    "url": "https://cdn.prod.website-files.com/68b57ef5ef86011d9b251e8e/68ba0cf9b40a576c5525e1b4_69c3da491435e6a0ebfadb7d17ee6879_city-mask.webp",
+    "kind": "image",
+    "section": "global",
+    "layer": "city-mask",
+    "localPath": "public/assets/global/city-mask.webp"
+  },
+  {
+    "url": "https://cdn.prod.website-files.com/68b57ef5ef86011d9b251e8e/68d5c52dbd2b12970456244c_46836cb9ab427d00bf1e97d11516b4cd_globe-over.webp",
+    "kind": "image",
+    "section": "global",
+    "layer": "globe-overlay",
+    "localPath": "public/assets/global/globe-over.webp"
+  },
+  {
+    "url": "https://cdn.prod.website-files.com/68b57ef5ef86011d9b251e8e/68fb29621db5bec757204250_bd047a5208d9d1f5339a58235598af09_section.svg",
+    "kind": "svg",
+    "width": 812,
+    "height": 372,
+    "alt": "Landscape cover",
+    "section": "global",
+    "layer": "landscape-cover",
+    "localPath": "public/assets/global/landscape-cover.svg"
+  },
+  {
+    "url": "https://cdn.prod.website-files.com/68b57ef5ef86011d9b251e8e/68d5aa6c275b70e82b936ed8_ico_scroll.json",
+    "kind": "lottie",
+    "section": "hero",
+    "layer": "scroll-icon",
+    "localPath": "public/assets/lottie/scroll-icon.json"
+  },
+  {
+    "url": "https://cdn.prod.website-files.com/68b57ef5ef86011d9b251e8e/68b99ba0a9bdf2b0ada6c1e5_white.json",
+    "kind": "lottie",
+    "section": "global",
+    "layer": "brand-mark",
+    "localPath": "public/assets/lottie/brand-white.json"
+  },
+  {
+    "url": "https://pub-0b16d9d13b1345e190ead530877e618a.r2.dev/tftl-logo_white.json",
+    "kind": "lottie",
+    "section": "footer",
+    "layer": "agency-logo",
+    "localPath": "public/assets/lottie/agency-logo-white.json"
+  },
+  {
+    "url": "https://cdn.prod.website-files.com/68b57ef5ef86011d9b251e8e/68e92e9565236710932d3b3a_GT-America-LC-Expanded-Medium.woff2",
+    "kind": "font",
+    "section": "global",
+    "layer": "typography",
+    "localPath": "public/fonts/gt-america-expanded-medium.woff2"
+  },
+  {
+    "url": "https://cdn.prod.website-files.com/68b57ef5ef86011d9b251e8e/68e92ebfc1095153b9f8a4e5_GT-America-LC-Extended-Medium.woff2",
+    "kind": "font",
+    "section": "global",
+    "layer": "typography",
+    "localPath": "public/fonts/gt-america-extended-medium.woff2"
+  },
+  {
+    "url": "https://cdn.prod.website-files.com/68b57ef5ef86011d9b251e8e/68e92ed78eb39e32bd211ab4_GT-America-LC-Extended-Bold.woff2",
+    "kind": "font",
+    "section": "global",
+    "layer": "typography",
+    "localPath": "public/fonts/gt-america-extended-bold.woff2"
+  },
+  {
+    "url": "https://cdn.prod.website-files.com/68b57ef5ef86011d9b251e8e/68d5b157ea29e138590eb3fe_fav_32x32.png",
+    "kind": "seo",
+    "width": 32,
+    "height": 32,
+    "section": "global",
+    "layer": "favicon",
+    "localPath": "public/seo/favicon-32.png"
+  },
+  {
+    "url": "https://cdn.prod.website-files.com/68b57ef5ef86011d9b251e8e/68d5b15bfb8f0cc62d1806d9_fav_256x256.png",
+    "kind": "seo",
+    "width": 256,
+    "height": 256,
+    "section": "global",
+    "layer": "apple-touch-icon",
+    "localPath": "public/seo/apple-touch-icon.png"
+  },
+  {
+    "url": "https://cdn.prod.website-files.com/68b57ef5ef86011d9b251e8e/68d5b1f46b79fff0e28ec9d6_fav-2_32x32.png",
+    "kind": "seo",
+    "width": 32,
+    "height": 32,
+    "section": "global",
+    "layer": "alternate-favicon",
+    "localPath": "public/seo/favicon-alt-32.png"
+  },
+  {
+    "url": "https://cdn.prod.website-files.com/68b57ef5ef86011d9b251e8e/68dbce4d905aab5a30362299_img_og.avif",
+    "kind": "seo",
+    "section": "global",
+    "layer": "open-graph-image",
+    "localPath": "public/seo/open-graph.avif"
+  },
+  {
+    "url": "https://pub-0b16d9d13b1345e190ead530877e618a.r2.dev/og.mp4",
+    "kind": "video",
+    "width": 1200,
+    "height": 630,
+    "section": "global",
+    "layer": "open-graph-video",
+    "localPath": "public/seo/open-graph.mp4"
+  }
+]
