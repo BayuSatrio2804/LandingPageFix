@@ -383,61 +383,123 @@
   position: relative;
   z-index: 3;
   height: 400vh;
-  color: #fff;
-  background: #5eaedd;
+  color: #312726;
+  background: #bedfe9;
 }
 
 .fleetStage {
-  background: linear-gradient(180deg, #67b8e5 0%, #fff8ed 100%);
+  background: #bedfe9;
 }
 
-.fleetTitle,
-.fleetLuxury {
+.fleetLightBackground {
   position: absolute;
-  z-index: 4;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(rgb(122 113 110) 0%, rgb(255 248 237) 100%);
+}
+
+.fleetLegacy {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
   margin: 0;
   font-family: var(--font-expanded), Arial, sans-serif;
-  font-size: clamp(70px, 8vw, 116px);
+  font-size: clamp(76px, 8vw, 116px);
+  font-weight: 500;
+  line-height: .86;
+  letter-spacing: -.08em;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  display: none;
+}
+
+.fleetIntro {
+  position: absolute;
+  inset: 0 var(--page-gutter);
+  z-index: 4;
+}
+
+.fleetLuxuryTitle {
+  position: absolute;
+  top: 45%;
+  right: 0;
+  left: 0;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-expanded), Arial, sans-serif;
+  font-size: clamp(70px, 7.22vw, 104px);
   font-weight: 500;
   line-height: .86;
   letter-spacing: -.08em;
 }
 
-.fleetTitle {
-  top: 8%;
-  left: var(--page-gutter);
+.fleetSubtitle {
+  position: absolute;
+  top: 59.2%;
+  left: 0;
+  width: 180px;
+  font-family: var(--font-expanded), Arial, sans-serif;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: -.064em;
 }
 
-.fleetLuxury {
-  right: var(--page-gutter);
-  bottom: 8%;
-  max-width: 620px;
-  text-align: right;
+.jetPlaneTrack {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  height: 100%;
+  pointer-events: none;
+}
+
+.jetPlane {
+  position: sticky;
+  top: 50vh;
+  width: 100%;
+  height: 50vh;
+  margin-top: 200vh;
+  will-change: transform;
 }
 
 .jetImage {
-  position: absolute;
-  z-index: 2;
-  top: 50%;
-  left: 50%;
-  width: min(74vw, 1040px);
-  height: 90vh;
-  object-fit: contain;
+  --mask-size: 100% 150%;
+  width: 100%;
+  height: 177.7778vh;
+  max-width: none;
+  object-fit: cover;
   filter: drop-shadow(0 42px 50px rgb(49 39 38 / 22%));
-  transform: translate(-50%, -47%) scale(1.28);
-  will-change: transform;
+  transform: translateY(-50%);
+  mask-image: linear-gradient(#000, #000);
+  mask-position: 50% 0;
+  mask-repeat: no-repeat;
+  mask-size: var(--mask-size);
+  will-change: mask-size;
 }
 
 .fleetCopy {
   position: absolute;
   z-index: 5;
-  right: var(--page-gutter);
-  bottom: 8%;
+  right: 0;
+  bottom: 21.4%;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 42px;
-  width: 47%;
+  gap: 0;
+  width: 24.1%;
   color: #312726;
+  border-top: 1px solid var(--line-dark);
+}
+
+.fleetCopy > div {
+  position: relative;
+  padding-top: 2px;
+}
+
+.fleetCopy > div:nth-child(2) > p:last-child {
+  position: absolute;
+  top: 48px;
+  right: 0;
+  width: 200%;
 }
 
 .fleetCopy h3 {
@@ -447,6 +509,7 @@
 }
 
 .fleetCopy p {
+  padding-top: 12px;
   font-size: 13px;
   line-height: 1.28;
 }
@@ -461,61 +524,114 @@
   position: relative;
   z-index: 5;
   min-height: 100vh;
-  padding: 10vh var(--page-gutter);
+  padding: 6.667vw var(--page-gutter);
   color: #312726;
   background: #fff8ed;
 }
 
 .specsEmbedded {
   position: absolute;
-  inset: 0;
+  top: -100%;
+  right: var(--page-gutter);
+  left: var(--page-gutter);
   z-index: 6;
+  height: 100%;
   min-height: 0;
-  opacity: 0;
+  opacity: 1;
   pointer-events: none;
+  will-change: transform, opacity;
+  padding-inline: 0;
 }
 
 .specGrid {
   display: grid;
-  grid-template-columns: 1fr 1.1fr 1fr;
-  gap: 5vw;
+  grid-template-columns: 28.846% 42.308% 28.846%;
+  gap: 0;
   min-height: 80vh;
   align-items: center;
+}
+
+.specsEmbedded .specGrid {
+  height: 100%;
+  min-height: 0;
+  align-items: stretch;
+}
+
+.specStatsColumn {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 .specIdentity {
   margin-bottom: 34px;
   font-family: var(--font-expanded), Arial, sans-serif;
-  font-size: 40px;
-  line-height: .9;
+  font-size: 24px;
+  line-height: 1;
   letter-spacing: -.07em;
+}
+
+.specIdentity span,
+.specIdentity strong {
+  display: block;
+}
+
+.specIdentity strong {
+  margin-top: 18px;
+  font-size: 72px;
+  font-weight: 500;
+  line-height: .78;
 }
 
 .stats {
   display: grid;
-  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 14px;
 }
 
 .stat {
-  display: grid;
-  grid-template-columns: 1.15fr .85fr;
-  gap: 18px;
-  padding-top: 10px;
-  border-top: 1px solid var(--line-dark);
   font-size: 11px;
   line-height: 1.15;
 }
 
 .statValue {
-  text-align: right;
+  margin-top: 2px;
+  text-align: left;
+}
+
+.dimensions {
+  padding-top: 12px;
+  border-top: 1px solid var(--line-dark);
+  font-size: 11px;
+  line-height: 1.05;
+}
+
+.dimensionHeading {
+  margin-bottom: 14px;
+  color: rgb(49 39 38 / 38%);
+}
+
+.dimension {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.dimension dd {
+  margin: 0;
 }
 
 .blueprintWrap {
+  --mask-size: 100% 0%;
+  --mask-y: 200%;
   position: relative;
-  height: 78vh;
-  min-height: 560px;
+  height: 85.3333vh;
+  min-height: 0;
   overflow: hidden;
-  border-radius: 42% 42% 20% 20%;
+  mask-image: url("/assets/fleet/blueprint-mask.webp");
+  mask-position: 50% var(--mask-y);
+  mask-repeat: no-repeat;
+  mask-size: var(--mask-size);
+  will-change: mask-position, mask-size;
 }
 
 .blueprint {
@@ -530,8 +646,8 @@
 
 .specDetail h2 {
   margin-bottom: 48px;
-  font-size: 46px;
-  line-height: .98;
+  font-size: 24px;
+  line-height: 1;
   letter-spacing: -.07em;
 }
 
@@ -1205,24 +1321,36 @@
     font-size: 22px;
   }
 
-  .fleetTitle,
-  .fleetLuxury {
+  .fleetLegacy,
+  .fleetLuxuryTitle {
     font-size: 56px;
   }
 
-  .fleetTitle {
+  .fleetLegacy {
     top: 12%;
+    transform: translateX(-50%);
   }
 
-  .fleetLuxury {
+  .fleetLuxuryTitle {
+    top: 36%;
     right: var(--page-gutter);
-    bottom: 19%;
     left: var(--page-gutter);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .fleetLuxuryTitle span:last-child {
+    align-self: flex-end;
+  }
+
+  .fleetSubtitle {
+    top: 54%;
   }
 
   .jetImage {
-    width: 130vw;
-    height: 72vh;
+    width: 100%;
+    height: 177.7778vh;
   }
 
   .fleetCopy {
@@ -1235,6 +1363,10 @@
 
   .specs {
     padding-block: 74px;
+  }
+
+  .specsEmbedded {
+    padding-block: 32px;
   }
 
   .specGrid {

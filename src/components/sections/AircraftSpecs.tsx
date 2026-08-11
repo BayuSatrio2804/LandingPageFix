@@ -9,18 +9,30 @@ interface AircraftSpecsProps {
 export function AircraftSpecs({ aircraft, embedded = false }: AircraftSpecsProps) {
   const content = (
     <div className={styles.specGrid}>
-      <div>
-        <div className={styles.specIdentity}>Gulfstream<br />650ER</div>
+      <div className={styles.specStatsColumn}>
+        <div className={styles.specIdentity}>
+          <span>Gulfstream</span>
+          <strong>650ER</strong>
+        </div>
         <dl className={styles.stats}>
-          {aircraft.stats.map((stat) => (
+          {aircraft.stats.slice(0, 6).map((stat) => (
             <div className={styles.stat} key={stat.label}>
               <dt>{stat.label}</dt>
               <dd className={styles.statValue}>{stat.value}{stat.unitPower && <sup>{stat.unitPower}</sup>}</dd>
             </div>
           ))}
         </dl>
+        <dl className={styles.dimensions}>
+          <div className={styles.dimensionHeading}>SPECIFICATION</div>
+          {aircraft.stats.slice(6).map((stat) => (
+            <div className={styles.dimension} key={stat.label}>
+              <dt>{stat.label}</dt>
+              <dd>{stat.value}{stat.unitPower && <sup>{stat.unitPower}</sup>}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
-      <div className={styles.blueprintWrap}>
+      <div className={styles.blueprintWrap} data-blueprint-mask>
         <img className={styles.blueprint + " " + styles.blueprintDesktop} src="/assets/fleet/blueprint-desktop.avif" alt="Blueprint layout of a private jet interior showing seats, a bed, tables, and sinks." />
         <img className={styles.blueprint + " " + styles.blueprintMobile} src="/assets/fleet/blueprint-mobile.avif" alt="Blueprint layout of a private jet interior showing seats, a bed, tables, and sinks." />
       </div>
@@ -34,7 +46,11 @@ export function AircraftSpecs({ aircraft, embedded = false }: AircraftSpecsProps
 
   if (embedded) {
     return (
-      <div className={styles.specs + " " + styles.specsEmbedded} aria-label="Aircraft specifications">
+      <div
+        className={styles.specs + " " + styles.specsEmbedded}
+        data-spec-scene
+        aria-label="Aircraft specifications"
+      >
         {content}
       </div>
     );

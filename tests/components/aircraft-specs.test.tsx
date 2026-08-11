@@ -11,3 +11,11 @@ it("renders every aircraft specification", () => {
   }
 });
 
+it("exposes the blueprint mask when embedded in the fleet scene", () => {
+  const { container } = render(
+    <AircraftSpecs aircraft={siteContent.aircraft} embedded />,
+  );
+
+  expect(container.querySelector("[data-spec-scene]")).not.toBeNull();
+  expect(container.querySelector("[data-blueprint-mask]")).not.toBeNull();
+});
