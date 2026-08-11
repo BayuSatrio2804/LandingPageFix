@@ -150,6 +150,14 @@ Automated tests will assert:
 
 Browser verification will record the target and clone from navigation through the opening sequence, then sample the complete scroll at matching progress values. Screenshots will cover the opening sequence, hero at 0, 25, 50, 75, and 100 percent, every section boundary, and the footer. Desktop, tablet, and mobile full-page screenshots will be regenerated after the motion checks pass.
 
+Final validation uses the same Chrome build, device scale factor, viewport, reduced-motion preference, and input sequence for target and clone. Test setup freezes the displayed clock and replaces browser randomness with a seeded generator before either page script runs. This removes avoidable differences in the live Dubai time and generated globe routes.
+
+The opening sequence and full scroll journey are recorded at the browser's animation-frame cadence. Target and clone recordings are aligned to the first active animation frame. Automated image comparison runs for every captured frame, not only section screenshots. The report records pixel difference, perceptual difference, changed region, and timeline position for each mismatch.
+
+Interaction verification covers every navigation link, contact link, booking trigger, booking field and validation state, booking close path, mobile menu control, benefit state change, hover animation, keyboard path, globe animation, viewport change, reduced-motion mode, WebGL failure fallback, and first-visit versus repeat-visit loader behavior.
+
+Dynamic WebGL rasterization can vary by GPU even with identical scene data. Validation therefore requires exact DOM, CSS, GSAP progress, globe configuration, and route data parity, then uses perceptual image comparison for the WebGL canvas. All non-WebGL regions use the strict pixel comparison.
+
 ## Acceptance criteria
 
 - First-visit and repeat-visit opening behavior match the target timing and sequence.
@@ -160,5 +168,8 @@ Browser verification will record the target and clone from navigation through th
 - About, fleet, specifications, benefits, and global scenes read as one continuous scroll journey.
 - The Gulfstream aircraft transforms into its blueprint and specification state during the final fleet scroll interval.
 - Fly Anywhere uses the target's oversized moving globe, animated routes, city mask, fact-card passage, and footer resolution.
+- Frame-by-frame opening and scroll comparisons show no material visual or timing mismatch outside documented WebGL rasterization variance.
+- Every interactive and responsive state matches the target behavior under the same input sequence.
+- Any remaining discrepancy is recorded with its exact frame, region, cause, and measured difference. The work is not complete while an unexplained material discrepancy remains.
 - Desktop document height and section boundaries match the target within normal browser rounding.
 - TypeScript, unit tests, end-to-end tests, and `npm run build` pass.
