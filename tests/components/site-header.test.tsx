@@ -18,3 +18,11 @@ it("opens and closes the compact navigation", async () => {
     screen.queryByRole("dialog", { hidden: true }),
   ).not.toBeInTheDocument();
 });
+
+it("renders one shared moving logo", () => {
+  const { container } = render(
+    <SiteHeader navigation={siteContent.navigation} contact={siteContent.contact} />,
+  );
+
+  expect(container.querySelectorAll("[data-moving-logo]")).toHaveLength(1);
+});

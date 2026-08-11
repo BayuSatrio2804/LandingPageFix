@@ -23,6 +23,8 @@ it("assembles the source sections inside one Barba container", async () => {
     "contact",
   ]);
 
+  expect(container.querySelectorAll("[data-moving-logo]")).toHaveLength(1);
+
   for (const anchor of container.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')) {
     expect(document.querySelector(anchor.hash)).not.toBeNull();
   }

@@ -4,7 +4,7 @@ type IconProps = SVGProps<SVGSVGElement>;
 
 export function LogoWordmark(props: IconProps) {
   return (
-    <svg viewBox="0 0 420 36" role="img" aria-label="Jesko Jets" {...props}>
+    <svg viewBox="0 0 235 36" role="img" aria-label="Jesko Jets" {...props}>
       <text
         x="0"
         y="29"
@@ -83,4 +83,3 @@ export function DiagramLogo(props: IconProps) {
     </svg>
   );
 }
-
