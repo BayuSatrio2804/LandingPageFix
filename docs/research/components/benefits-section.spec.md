@@ -1,26 +1,34 @@
 # BenefitsSection specification
 
-## Overview
-- Target file: `src/components/sections/BenefitsSection.tsx`
-- Screenshot: `docs/design-references/benefits.png`
-- Interaction model: scroll-driven desktop, static flow mobile
+## Contract
 
-## DOM structure
-Section title, four benefit cards, and corresponding portrait media layers.
-
-## Computed styles
-- Desktop: 100dvh, cream background, two-column composition.
-- Card heading: 24px/24px, letter-spacing -1.536px, #312726.
-- Portrait media uses object-fit cover and rounded clipping.
-- Dividers use rgba(49,39,38,.28).
+- Target file: `src/components/sections/BenefitsSection.tsx`.
+- Reference: `benefits.png`.
+- Click-driven accordion with four rows and a stacked portrait media area. Do not bind active state to page scroll.
 
 ## States
-Pets, 24/7 availability, Onboard services, Efficient. Section progress updates active card and media opacity/translation.
-No substitute click-tab model.
 
-## Text and assets
-Use `siteContent.benefits` verbatim with four local WebP files.
+- Keys and order: Pets, 24/7 availability, Onboard services, Efficient.
+- Initialize by opening the first key through the same animation path used for clicks.
+- Clicking the active row closes it. Clicking another row closes the prior key, then opens the new key.
+- Every opened media item receives the next z-index so it covers the previous layer without a blank flash.
 
-## Responsive
-Mobile renders all cards sequentially, each image following its copy.
+## Open animation
 
+- Kill in-flight tweens for that row and media; reset description height `0`, overflow hidden.
+- Media wrapper `yPercent: 100 -> 0`, duration `1`, custom `Out`.
+- Media image `yPercent: -50 -> 0`, `scale: 2 -> 1`, duration `1`, custom `Out`.
+- Description height `0 -> auto`, duration `1`, custom `Out`, followed by ScrollTrigger refresh.
+- Secondary icon rotate `0 -> 90`, duration `.6`, custom `InOut`.
+- Description split text uses the shared line reveal.
+
+## Close animation
+
+- Description height to `0`, duration `1`, custom `Out`, then refresh.
+- Secondary icon rotates to `180`, duration `.6`, custom `InOut`; description text runs the shared out reveal.
+
+## Layout and responsive
+
+- Desktop: `100dvh`, cream background, left accordion/right portrait stack; 24px headings and source divider opacity.
+- Below `992px`, retain click behavior with a compact media area associated with the active row. Preserve all source copy and local WebP media.
+- Buttons expose `aria-expanded` and `aria-controls`; hidden descriptions use inert/hidden semantics after close completes.
