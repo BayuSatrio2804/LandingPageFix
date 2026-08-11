@@ -27,6 +27,8 @@ export function ExperienceShell({ children }: PropsWithChildren) {
       smoothWheel: true,
       touchMultiplier: 1.05,
     });
+    const parityWindow = window as typeof window & { lenis?: typeof lenis };
+    parityWindow.lenis = lenis;
     const updateScroll = () => ScrollTrigger.update();
     const tick = (time: number) => lenis.raf(time * 1000);
 
@@ -38,6 +40,7 @@ export function ExperienceShell({ children }: PropsWithChildren) {
       gsap.ticker.remove(tick);
       lenis.off("scroll", updateScroll);
       lenis.destroy();
+      if (parityWindow.lenis === lenis) Reflect.deleteProperty(parityWindow, "lenis");
     };
   }, []);
 

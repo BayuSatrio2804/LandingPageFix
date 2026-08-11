@@ -947,7 +947,7 @@
   height: 100vh;
   height: 100dvh;
   overflow: hidden;
-  background: #241b1a;
+  background: #000;
 }
 
 .globalTitleMotion {
@@ -2055,6 +2055,73 @@
 
   .transition svg {
     width: 78vw;
+  }
+}
+
+@media (max-width: 479px) {
+  .about {
+    height: 833.109375px;
+  }
+
+  .fleet {
+    height: 4709.75px;
+  }
+
+  .benefits[data-has-active="true"] {
+    height: 1079.453125px;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .benefits[data-has-active="false"] {
+    height: 385.765625px;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .dataItem {
+    height: auto;
+    padding-block: 8px;
+  }
+
+  .dataStrip {
+    height: 119.46875px;
+    min-height: 0;
+    grid-template-rows: repeat(3, 1fr);
+    overflow: hidden;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .about {
+    height: 1639.640625px;
+  }
+
+  .fleet {
+    height: 6689.453125px;
+  }
+
+  .benefits[data-has-active="true"] {
+    height: 2125.625px;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .benefits[data-has-active="false"] {
+    height: 759.59375px;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .dataStrip {
+    height: 235.296875px;
+    min-height: 0;
+    grid-template-rows: repeat(3, 1fr);
+    overflow: hidden;
+  }
+
+  .dataItem {
+    height: auto;
   }
 }
 

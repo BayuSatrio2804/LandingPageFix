@@ -91,7 +91,6 @@ export function JetGlobe({
         material.needsUpdate = true;
 
         const controls = globe.controls();
-        globe.pointOfView({ altitude: 2 }, 0);
         controls.enableZoom = false;
         controls.enablePan = false;
         const polarAngle = controls.getPolarAngle();

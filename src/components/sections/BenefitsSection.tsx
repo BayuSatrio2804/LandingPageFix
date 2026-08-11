@@ -8,7 +8,7 @@ export function BenefitsSection({ benefits }: { benefits: BenefitItem[] }) {
   const [active, setActive] = useState<number | null>(0);
 
   return (
-    <section id="benefits" className={styles.benefits}>
+    <section id="benefits" className={styles.benefits} data-has-active={active !== null}>
       <h2 className={styles.benefitsLabel}>A BETTER WAY TO FLY</h2>
       <div className={styles.benefitsGrid}>
         <div className={styles.benefitList}>

@@ -70,7 +70,7 @@ it("configures the target route globe and locked controls", async () => {
   expect(mocks.globe.arcsData).toHaveBeenCalledWith(expect.arrayContaining([expect.any(Object)]));
   expect(mocks.globe.arcDashAnimateTime).toHaveBeenCalledWith(8000);
   expect(mocks.globe.pointsData).toHaveBeenCalledWith(expect.any(Array));
-  expect(mocks.globe.pointOfView).toHaveBeenCalledWith({ altitude: 2 }, 0);
+  expect(mocks.globe.pointOfView).not.toHaveBeenCalled();
   expect(mocks.controls.autoRotate).toBe(true);
   expect(mocks.controls.autoRotateSpeed).toBe(2);
   expect(mocks.controls.enableZoom).toBe(false);
