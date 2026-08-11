@@ -1,6 +1,17 @@
 import type { SiteContent } from "@/types/site";
 import styles from "@/components/experience/experience.module.css";
 
+function FooterLink({ href, children }: { href: string; children: string }) {
+  return (
+    <a className={styles.footerLink} href={href}>
+      <span className={styles.footerHoverCopy}>
+        <span>{children}</span>
+        <span aria-hidden="true">{children}</span>
+      </span>
+    </a>
+  );
+}
+
 export function SiteFooter({ contact }: { contact: SiteContent["contact"] }) {
   return (
     <footer id="contact" className={styles.footer}>
@@ -8,8 +19,8 @@ export function SiteFooter({ contact }: { contact: SiteContent["contact"] }) {
         <h3 className={styles.footerStatement}>{contact.statement}</h3>
         <div className={styles.footerRight}>
           <div className={styles.footerContacts}>
-            <a className={styles.footerLink} href={"mailto:" + contact.email}>{contact.email}</a>
-            <a className={styles.footerLink} href={contact.phoneHref}>{contact.phoneLabel}</a>
+            <FooterLink href={"mailto:" + contact.email}>{contact.email}</FooterLink>
+            <FooterLink href={contact.phoneHref}>{contact.phoneLabel}</FooterLink>
           </div>
           <div className={styles.footerInquiry}>
             <span aria-hidden="true" />
@@ -18,7 +29,7 @@ export function SiteFooter({ contact }: { contact: SiteContent["contact"] }) {
         </div>
       </div>
       <div className={styles.footerBottom}>
-        <span>©2026 JESKO JETS. ALL RIGHTS RESERVED</span>
+        <span>©2026 JESKO JETS.<br className={styles.mobileBreak} /> ALL RIGHTS RESERVED</span>
         <a href={contact.privacyHref} target="_blank" rel="noreferrer">Privacy Policy</a>
         <span>MADE BY</span>
         <a href={contact.agencyHref} target="_blank" rel="noreferrer">THE FIRST THE LAST</a>

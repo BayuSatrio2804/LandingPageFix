@@ -1,69 +1,46 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useState } from "react";
 import type { BenefitItem } from "@/types/site";
 import styles from "@/components/experience/experience.module.css";
 
 export function BenefitsSection({ benefits }: { benefits: BenefitItem[] }) {
-  const root = useRef<HTMLElement>(null);
-
-  useLayoutEffect(() => {
-    if (
-      !root.current ||
-      root.current.getBoundingClientRect().height === 0 ||
-      window.matchMedia("(max-width: 767px)").matches ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) return;
-    gsap.registerPlugin(ScrollTrigger);
-    const cards = gsap.utils.toArray<HTMLElement>("[data-benefit-card]", root.current);
-    const media = gsap.utils.toArray<HTMLElement>("[data-benefit-media]", root.current);
-    const context = gsap.context(() => {
-      const activate = (index: number) => {
-        cards.forEach((card, cardIndex) => {
-          card.dataset.active = String(cardIndex === index);
-        });
-        gsap.to(media, {
-          opacity: (mediaIndex) => mediaIndex === index ? 1 : 0,
-          duration: .5,
-          overwrite: "auto",
-        });
-      };
-
-      cards.forEach((card, index) => {
-        ScrollTrigger.create({
-          trigger: card,
-          start: "top 58%",
-          onEnter: () => activate(index),
-          onEnterBack: () => activate(index),
-        });
-      });
-    }, root);
-    return () => context.revert();
-  }, []);
+  const [active, setActive] = useState<number | null>(0);
 
   return (
-    <section ref={root} id="benefits" className={styles.benefits}>
+    <section id="benefits" className={styles.benefits}>
       <h2 className={styles.benefitsLabel}>A BETTER WAY TO FLY</h2>
       <div className={styles.benefitsGrid}>
         <div className={styles.benefitList}>
           {benefits.map((benefit, index) => (
             <article
               data-benefit-card
-              data-active={index === 0}
+              data-active={index === active}
               className={styles.benefitCard}
               key={benefit.title}
             >
-              <h3>{benefit.title}</h3>
-              <p>{benefit.description}</p>
+              <button
+                className={styles.benefitToggle}
+                type="button"
+                aria-expanded={index === active}
+                aria-controls={`benefit-${index}`}
+                onClick={() => setActive((current) => current === index ? null : index)}
+              >
+                <h3>{benefit.title}</h3>
+                <span className={styles.benefitIcon} aria-hidden="true"><i /><i /></span>
+              </button>
+              <div className={styles.benefitDescription} id={`benefit-${index}`}>
+                <p>{benefit.description}</p>
+              </div>
               <img className={styles.benefitInlineImage} src={benefit.media} alt={benefit.alt} />
             </article>
           ))}
         </div>
         <div className={styles.benefitMedia} aria-hidden="true">
-          {benefits.map((benefit) => (
-            <img data-benefit-media src={benefit.media} alt="" key={benefit.title} />
+          {benefits.map((benefit, index) => (
+            <div data-benefit-media data-active={index === active} className={styles.benefitMediaLayer} key={benefit.title}>
+              <img src={benefit.media} alt="" />
+            </div>
           ))}
         </div>
       </div>

@@ -25,4 +25,7 @@ it("renders one shared moving logo", () => {
   );
 
   expect(container.querySelectorAll("[data-moving-logo]")).toHaveLength(1);
+  expect(container.querySelectorAll("[data-hover-copy]")).toHaveLength(
+    siteContent.navigation.length + 2,
+  );
 });

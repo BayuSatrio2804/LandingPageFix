@@ -14,6 +14,15 @@ interface SiteHeaderProps {
   contact: SiteContent["contact"];
 }
 
+function HoverCopy({ label }: { label: string }) {
+  return (
+    <span className={styles.hoverCopy} data-hover-copy>
+      <span>{label}</span>
+      <span aria-hidden="true">{label}</span>
+    </span>
+  );
+}
+
 export function SiteHeader({ navigation, contact }: SiteHeaderProps) {
   const header = useRef<HTMLElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -56,6 +65,35 @@ export function SiteHeader({ navigation, contact }: SiteHeaderProps) {
     return () => context.revert();
   }, []);
 
+  useLayoutEffect(() => {
+    if (!header.current) return;
+    gsap.registerPlugin(ScrollTrigger);
+    const setTheme = (theme: "light" | "dark") => {
+      if (header.current) header.current.dataset.theme = theme;
+    };
+    const context = gsap.context(() => {
+      const fleet = document.querySelector("#flight");
+      const global = document.querySelector("#global");
+      if (fleet) {
+        ScrollTrigger.create({
+          trigger: fleet,
+          start: "75% top",
+          onEnter: () => setTheme("dark"),
+          onLeaveBack: () => setTheme("light"),
+        });
+      }
+      if (global) {
+        ScrollTrigger.create({
+          trigger: global,
+          start: "top top",
+          onEnter: () => setTheme("light"),
+          onLeaveBack: () => setTheme("dark"),
+        });
+      }
+    }, header);
+    return () => context.revert();
+  }, []);
+
   useEffect(() => {
     if (!menuOpen) {
       document.body.style.overflow = "";
@@ -77,15 +115,17 @@ export function SiteHeader({ navigation, contact }: SiteHeaderProps) {
 
   return (
     <>
-      <header ref={header} className={styles.header}>
+      <header ref={header} className={styles.header} data-theme="light">
         <nav className={styles.desktopNav} aria-label="Primary">
           {navigation.map((item) => (
-            <a className={styles.navLink} href={item.href} key={item.href}>{item.label}</a>
+            <a className={styles.navLink} href={item.href} key={item.href}>
+              <HoverCopy label={item.label} />
+            </a>
           ))}
         </nav>
         <div className={styles.desktopContact}>
-          <a className={styles.navLink} href={contact.phoneHref}>{contact.phoneLabel}</a>
-          <a className={styles.navLink} href={"mailto:" + contact.email}>{contact.email}</a>
+          <a className={styles.navLink} href={contact.phoneHref}><HoverCopy label={contact.phoneLabel} /></a>
+          <a className={styles.navLink} href={"mailto:" + contact.email}><HoverCopy label={contact.email} /></a>
         </div>
         <a
           className={styles.movingLogo}

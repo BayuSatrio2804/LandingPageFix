@@ -1,6 +1,6 @@
 # Jesko Jets clone visual QA
 
-Audit date: 2026-08-10  
+Audit date: 2026-08-11  
 Primary viewport: 1440 × 900  
 Responsive viewports: 768 × 1024 and 390 × 844
 
@@ -22,6 +22,12 @@ Responsive viewports: 768 × 1024 and 390 × 844
 | Window knob | 439 × 79 at x 505, y 120 | Wide knob asset used full-cover geometry and obscured the window | Gave knob independent measured geometry and an elliptical crop |
 | Hero identity | White centered Jesko Jets mark | Center mark absent | Added scalable accessible wordmark |
 | Benefits | One expanded desktop item with synchronized media | All four descriptions remained expanded | Added active-card state, collapsed inactive copy, and retained full mobile flow |
+| Opening | Three-second first visit and one-second repeat visit with a masked window reveal | Reveal duration, mask, and window layers diverged | Matched visit timing, scroll lock, mask travel, knob swap, and front-overlay fade |
+| Moving identity | One centered wordmark moves from the window to the fixed navigation | Hero and header used disconnected marks | Replaced both with one shared wordmark and the measured hero scrub transform |
+| Fleet morph | Gulfstream image contracts into the 650ER specification drawing | Plane and specifications felt like separate sections | Joined both states in one sticky scene and matched source mask, plane, and blueprint bounds |
+| Global scene | 2700px journey with large globe, route arcs, fact card, and footer | Globe was undersized and footer was independent | Matched the six-path title, 16-stop gradient, globe geometry, animated routes, and embedded footer |
+| Desktop CTA | 189.78 × 47.98 at rest, lifting 239.5px through the final global scrub | CTA stayed fixed at the bottom | Added the source-shaped scroll lift and duplicate label/icon rollover layers |
+| Mobile topology | 11,889px document at 500 × 844; section boundaries 0, 1688, 2755.875, 7820.344, 9204.234, and 9357.422 | Mobile inherited desktop overlap and expanded all benefit media | Calibrated mobile journey heights, active-only benefit media, data strip, globe, and footer to subpixel source geometry |
 | Reduced motion | Static readable globe alternative | WebGL still initialized when OS preference changed | Select static globe from the media query before WebGL initialization |
 | Dubai time | Live client time | Static prerender produced hydration mismatch | Use a deterministic placeholder, then update after hydration |
 | Globe accessibility | Labeled graphic | Labeled generic div triggered prohibited ARIA audit | Added `role="img"` |
@@ -33,6 +39,8 @@ Responsive viewports: 768 × 1024 and 390 × 844
 - All local images loaded at the desktop audit viewport.
 - WebGL canvas rendered; reduced motion rendered the static globe fallback.
 - Console was clean during the manual scroll audit.
+- Component interaction suite passes for navigation, booking validation/close paths, accordion state changes, and hover-layer structure.
+- Playwright passes on desktop, tablet, and mobile: 6 passed, 6 viewport-specific skips, 0 failed.
 - Final Lighthouse navigation audit: Accessibility 100, Best Practices 100, SEO 100, Agentic Browsing 100; 52 audits passed and 0 failed.
 
 ## Intentional boundaries

@@ -15,7 +15,11 @@
   height: 72px;
   padding: 22px var(--page-gutter);
   color: #fff;
-  mix-blend-mode: normal;
+  transition: color .35s ease;
+}
+
+.header[data-theme="dark"] {
+  color: #312726;
 }
 
 .movingLogo {
@@ -49,10 +53,55 @@
   display: inline-flex;
   overflow: hidden;
   padding: 4px 8px;
-  color: #fff;
+  color: currentcolor;
   font-size: 14.4px;
   line-height: 1;
   border-radius: 999px;
+}
+
+.hoverCopy,
+.footerHoverCopy,
+.bookingButtonLabel {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  line-height: 1;
+}
+
+.hoverCopy > span,
+.footerHoverCopy > span,
+.bookingButtonLabel > span {
+  display: block;
+  transition: transform 1.2s cubic-bezier(.22,1,.36,1), opacity 1.2s cubic-bezier(.22,1,.36,1);
+}
+
+.hoverCopy > span:last-child,
+.footerHoverCopy > span:last-child,
+.bookingButtonLabel > span:last-child {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateY(100%);
+}
+
+.navLink:hover .hoverCopy > span:first-child,
+.navLink:focus-visible .hoverCopy > span:first-child,
+.footerLink:hover .footerHoverCopy > span:first-child,
+.footerLink:focus-visible .footerHoverCopy > span:first-child,
+.bookingButton:hover .bookingButtonLabel > span:first-child,
+.bookingButton:focus-visible .bookingButtonLabel > span:first-child {
+  opacity: 0;
+  transform: translateY(-100%);
+}
+
+.navLink:hover .hoverCopy > span:last-child,
+.navLink:focus-visible .hoverCopy > span:last-child,
+.footerLink:hover .footerHoverCopy > span:last-child,
+.footerLink:focus-visible .footerHoverCopy > span:last-child,
+.bookingButton:hover .bookingButtonLabel > span:last-child,
+.bookingButton:focus-visible .bookingButtonLabel > span:last-child {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .navLink::before {
@@ -253,37 +302,72 @@
   position: fixed;
   z-index: 150;
   bottom: 36px;
-  left: 50%;
+  left: calc(50% - 94.890625px);
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 7px 6px 22px;
+  width: 189.78125px;
+  height: 47.984375px;
+  padding: 4px 6px 4px 20px;
   color: #312726;
   background: #fff;
-  border: 6px solid rgb(255 255 255 / 35%);
+  border: 4px solid rgb(255 255 255 / 35%);
   border-radius: 999px;
   cursor: pointer;
-  transform: translateX(-50%);
+  transform: none;
   box-shadow: 0 10px 35px rgb(0 0 0 / 15%);
+  font-size: 13px;
+  transition: opacity .35s ease;
+}
+
+:global(body[data-booking-open]) .bookingButton {
+  pointer-events: none;
+  opacity: 0;
 }
 
 .bookingButton span {
   white-space: nowrap;
 }
 
+.bookingButtonLabel {
+  min-width: 104px;
+}
+
 .bookingButtonIcon {
+  position: relative;
   display: grid;
-  width: 34px;
-  height: 34px;
+  overflow: hidden;
+  width: 32px;
+  height: 32px;
   place-items: center;
   color: #312726;
   background: #fff;
   border-radius: 50%;
-  transition: transform .35s ease;
 }
 
-.bookingButton:hover .bookingButtonIcon {
-  transform: rotate(12deg);
+.bookingButtonIcon > span {
+  display: grid;
+  position: absolute;
+  inset: 0;
+  place-items: center;
+  transition: transform 1s cubic-bezier(.22,1,.36,1), opacity 1s cubic-bezier(.22,1,.36,1);
+}
+
+.bookingButtonIcon > span:last-child {
+  opacity: 0;
+  transform: translate(-150%, 75%);
+}
+
+.bookingButton:hover .bookingButtonIcon > span:first-child,
+.bookingButton:focus-visible .bookingButtonIcon > span:first-child {
+  opacity: 0;
+  transform: translate(150%, -75%);
+}
+
+.bookingButton:hover .bookingButtonIcon > span:last-child,
+.bookingButton:focus-visible .bookingButtonIcon > span:last-child {
+  opacity: 1;
+  transform: translate(0);
 }
 
 .bookingButtonIcon svg {
@@ -698,25 +782,68 @@
 }
 
 .benefitCard h3 {
-  margin-bottom: 16px;
   font-size: 24px;
   line-height: 1;
   letter-spacing: -.064em;
 }
 
-.benefitCard p {
-  max-width: 520px;
-  max-height: 0;
-  overflow: hidden;
-  margin: 0;
-  opacity: 0;
-  font-size: 13px;
-  line-height: 1.32;
-  transition: max-height .55s cubic-bezier(.22,1,.36,1), opacity .35s ease;
+.benefitToggle {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
 }
 
-.benefitCard[data-active="true"] p {
-  max-height: 190px;
+.benefitIcon {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+}
+
+.benefitIcon i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 1px;
+  background: currentcolor;
+  transform: translate(-50%, -50%);
+  transition: transform 1s cubic-bezier(.22,1,.36,1);
+}
+
+.benefitIcon i:last-child {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.benefitCard[data-active="true"] .benefitIcon i:last-child {
+  transform: translate(-50%, -50%) rotate(180deg);
+}
+
+.benefitDescription {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 1s cubic-bezier(.22,1,.36,1), opacity .7s ease;
+}
+
+.benefitDescription > p {
+  min-height: 0;
+}
+
+.benefitCard p {
+  max-width: 520px;
+  overflow: hidden;
+  margin: 16px 0 0;
+  font-size: 13px;
+  line-height: 1.32;
+}
+
+.benefitCard[data-active="true"] .benefitDescription {
+  grid-template-rows: 1fr;
   opacity: 1;
 }
 
@@ -730,17 +857,37 @@
   border-radius: 280px 280px 20px 20px;
 }
 
-.benefitMedia img {
+.benefitMediaLayer {
   position: absolute;
   inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(100%);
+  transition: opacity .7s ease, transform 1s cubic-bezier(.22,1,.36,1);
+}
+
+.benefitMediaLayer img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0;
+  transform: translateY(-50%) scale(2);
+  transition: transform 1s cubic-bezier(.22,1,.36,1);
 }
 
-.benefitMedia img:first-child {
+.benefitMediaLayer[data-active="true"] {
+  z-index: 2;
   opacity: 1;
+  transform: translateY(0);
+}
+
+.benefitMediaLayer[data-active="true"] img {
+  transform: translateY(0) scale(1);
+}
+
+.benefitMedia img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .dataStrip {
@@ -1055,6 +1202,10 @@
   line-height: 1;
 }
 
+.footerHoverCopy {
+  line-height: 1;
+}
+
 .footerInquiry {
   display: grid;
   grid-template-columns: 168px 168px;
@@ -1094,6 +1245,10 @@
   justify-self: end;
 }
 
+.mobileBreak {
+  display: none;
+}
+
 .overlay {
   position: fixed;
   inset: 0;
@@ -1112,6 +1267,11 @@
 .bookingPanel {
   position: relative;
   z-index: 1;
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  align-items: start;
+  height: 170px;
+  min-height: 0;
   padding: 36px;
   color: #312726;
   background: #fff;
@@ -1120,26 +1280,31 @@
 }
 
 .bookingHeading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 28px;
+  grid-column: 1;
 }
 
 .bookingHeading h2 {
-  font-size: 24px;
+  font-family: var(--font-expanded), Arial, sans-serif;
+  font-size: 32px;
   line-height: 1;
   letter-spacing: -.064em;
 }
 
 .closeButton {
+  position: absolute;
+  top: -58px;
+  left: 50%;
+  z-index: 2;
   display: grid;
   width: 42px;
   height: 42px;
   place-items: center;
-  border: 1px solid var(--line-dark);
+  color: #312726;
+  background: #fff;
+  border: 6px solid rgb(255 255 255 / 35%);
   border-radius: 50%;
   cursor: pointer;
+  transform: translateX(-50%);
 }
 
 .closeButton svg {
@@ -1149,6 +1314,7 @@
 
 .bookingForm {
   display: grid;
+  grid-column: 2;
   grid-template-columns: repeat(4, 1fr) auto;
   gap: 20px;
   align-items: end;
@@ -1211,6 +1377,7 @@
 
 .success {
   display: grid;
+  grid-column: 1 / -1;
   min-height: 130px;
   place-items: center;
   text-align: center;
@@ -1352,21 +1519,25 @@
   }
 
   .movingLogo {
-    top: 21px;
-    left: var(--page-gutter);
-    width: 122px;
-    margin-left: 0;
-    transform-origin: 0 0;
+    top: 33px;
+    left: 50%;
+    width: 202px;
+    margin-left: -101px;
+    transform-origin: 50% 0;
   }
 
   .menuButton {
+    position: absolute;
+    top: 24px;
+    right: var(--page-gutter);
     display: grid;
-    width: 38px;
-    height: 34px;
+    width: 48px;
+    height: 43px;
+    margin-left: auto;
     place-items: center;
     color: #fff;
     border: 1px solid rgb(255 255 255 / 35%);
-    border-radius: 50%;
+    border-radius: 10px;
   }
 
   .menuButton svg {
@@ -1407,11 +1578,11 @@
   }
 
   .heroTitle {
-    font-size: clamp(42px, 14.8vw, 58px);
+    font-size: clamp(48px, 10.8vw, 54px);
   }
 
   .heroTitleLeft {
-    top: 19%;
+    top: 17.2%;
   }
 
   .heroTitleRight {
@@ -1426,42 +1597,71 @@
 
   .heroContent,
   .heroBackground {
-    inset: 0 -45%;
-    width: 190%;
+    inset: 0;
+    width: 100%;
   }
 
   .heroSky {
-    right: -45%;
-    left: -45%;
-    width: 190%;
+    right: 0;
+    left: 0;
+    width: 100%;
+    height: 186.58vh;
+  }
+
+  .heroBack,
+  .heroFront,
+  .heroFrontOver {
+    inset: 0;
+    width: 100%;
+    height: 100%;
   }
 
   .heroKnob {
-    top: 6.5%;
-    width: 72%;
+    top: 20.835%;
+    width: 64%;
+    clip-path: none;
   }
 
   .preloaderWindow,
   .preloaderWindowOver {
-    inset: 0 -45%;
-    width: 190%;
+    inset: 0;
+    width: 100%;
     height: 100%;
   }
 
   .preloaderKnob {
-    top: 6.5%;
-    width: 72%;
+    top: 20.835%;
+    width: 64%;
+    clip-path: none;
   }
 
   .bookingButton {
-    bottom: max(18px, env(safe-area-inset-bottom));
-    padding-left: 18px;
-    border-width: 4px;
+    bottom: max(32.25px, env(safe-area-inset-bottom));
+    left: calc(50% - 122.1875px);
+    width: 244.375px;
+    height: 64.5px;
+    padding: 2px 7px 2px 22px;
+    border-width: 6px;
+    font-size: 16px;
+  }
+
+  .bookingButtonLabel {
+    min-width: 147.375px;
+  }
+
+  .bookingButtonIcon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .hero {
+    height: 200vh;
   }
 
   .about {
+    height: 126.526vh;
     min-height: auto;
-    margin-top: -70vh;
+    margin-top: 0;
     padding-top: 82vh;
     padding-bottom: 82px;
   }
@@ -1491,6 +1691,10 @@
   .fleetLegacy,
   .fleetLuxuryTitle {
     font-size: 56px;
+  }
+
+  .fleet {
+    height: calc(600vh + .46875px);
   }
 
   .fleetLegacy {
@@ -1564,7 +1768,8 @@
   }
 
   .benefits {
-    padding-block: 74px;
+    padding-top: 105px;
+    padding-bottom: 49.5px;
   }
 
   .benefitsGrid {
@@ -1572,22 +1777,20 @@
   }
 
   .benefitList {
-    gap: 54px;
+    gap: 0;
   }
 
   .benefitCard {
-    padding: 0;
-    border: 0;
+    padding: 16px 0;
   }
 
   .benefitCard p {
     max-height: none;
     margin-bottom: 24px;
-    opacity: 1;
   }
 
   .benefitMedia {
-    display: contents;
+    display: none;
   }
 
   .benefitMedia img {
@@ -1602,13 +1805,17 @@
   }
 
   .benefitInlineImage {
-    display: block;
+    display: none;
     width: 100%;
-    height: 74vh;
+    height: 68.8vh;
     margin-top: 24px;
     margin-bottom: 52px;
     object-fit: cover;
     border-radius: 180px 180px 18px 18px;
+  }
+
+  .benefitCard[data-active="true"] .benefitInlineImage {
+    display: block;
   }
 
   .dataStrip {
@@ -1616,7 +1823,8 @@
   }
 
   .dataItem {
-    min-height: 72px;
+    height: 50.395833px;
+    min-height: 0;
     border-right: 0;
     border-bottom: 1px solid var(--line-dark);
   }
@@ -1637,14 +1845,53 @@
   }
 
   .globeWrap {
-    bottom: 4vh;
-    width: 130vw;
+    top: 626.25px;
+    bottom: auto;
+    left: 0;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .globeWrap::before,
+  .globeWrap::after {
+    position: absolute;
+    inset: -16%;
+    z-index: 3;
+    border: 1px solid rgb(255 255 255 / 55%);
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
+  }
+
+  .globeWrap::before {
+    transform: rotate(24deg) scaleY(.38);
+  }
+
+  .globeWrap::after {
+    transform: rotate(-37deg) scaleY(.58);
+  }
+
+  .globeSurface {
+    transform: none;
+    mask-image: none;
+  }
+
+  .globalTitleMotion {
+    top: 551.34375px;
+    height: 126px;
+  }
+
+  .globalWord {
+    height: 126px;
   }
 
   .factCard {
-    top: 50vh;
-    width: calc(100% - 2 * var(--page-gutter));
-    padding: 24px;
+    top: 258.0625px;
+    left: 112.90625px;
+    width: 322.59375px;
+    height: 440.78125px;
+    padding: 4px;
   }
 
   .factCard h3 {
@@ -1655,24 +1902,124 @@
     margin-bottom: 36px;
   }
 
+  .globalFooter {
+    top: calc(100% - 844px);
+    height: 844px;
+  }
+
   .footer {
-    min-height: 650px;
-    margin-top: -650px;
-    padding-top: 70px;
-    padding-bottom: 30px;
+    height: 844px;
+    min-height: 0;
+    margin-top: 0;
+    padding: 32.25px 0;
   }
 
   .footerGrid {
-    grid-template-columns: 1fr;
-    gap: 70px;
+    display: block;
+    height: auto;
   }
 
   .footerStatement {
-    font-size: 32px;
+    width: 290px;
+    margin-top: 98.6px;
+    font-size: 26.875px;
+    line-height: 1;
+  }
+
+  .footerRight {
+    position: static;
+  }
+
+  .footerContacts {
+    position: absolute;
+    top: 278px;
+    right: 0;
+    align-items: flex-end;
+    gap: 6.375px;
+  }
+
+  .footerLink {
+    font-size: 21.505px;
+    font-weight: 700;
+    letter-spacing: -.68816px;
+  }
+
+  .footerInquiry {
+    position: absolute;
+    top: 243.328125px;
+    left: 0;
+    display: block;
+    margin: 0;
+  }
+
+  .footerInquiry span {
+    display: block;
+    width: 24px;
+  }
+
+  .footerInquiry h4 {
+    margin-top: 50.421875px;
+    font-size: 13.44px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: left;
   }
 
   .footerBottom {
-    flex-wrap: wrap;
+    top: 399.515625px;
+    right: 0;
+    bottom: auto;
+    left: 0;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 81px 62px;
+    gap: 0;
+    font-size: 13.44px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -.43008px;
+  }
+
+  .footerBottom::before,
+  .footerBottom::after {
+    position: absolute;
+    left: 0;
+    height: 1px;
+    background: #655d5b;
+    content: "";
+  }
+
+  .footerBottom::before {
+    top: 0;
+    width: 24px;
+  }
+
+  .footerBottom::after {
+    top: 81px;
+    width: 100%;
+  }
+
+  .footerBottom > :nth-child(1) {
+    width: 280.3125px;
+    margin-top: 25.1875px;
+  }
+
+  .mobileBreak {
+    display: block;
+  }
+
+  .footerBottom > :nth-child(2) {
+    justify-self: end;
+    margin-top: 41.3125px;
+  }
+
+  .footerBottom > :nth-child(3),
+  .footerBottom > :nth-child(4) {
+    margin-top: 24.8125px;
+  }
+
+  .footerBottom > :nth-child(4) {
+    justify-self: start;
+    margin-left: 30px;
   }
 
   .overlay {
@@ -1680,7 +2027,15 @@
   }
 
   .bookingPanel {
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: 0;
     padding: 24px;
+  }
+
+  .bookingHeading,
+  .bookingForm {
+    grid-column: 1;
   }
 
   .bookingForm {

@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { vi } from "vitest";
 import { BookingOverlay } from "@/components/overlays/BookingOverlay";
@@ -26,6 +26,20 @@ it("closes with Escape", async () => {
   render(<BookingOverlay open onClose={onClose} />);
 
   await user.keyboard("{Escape}");
-  expect(onClose).toHaveBeenCalledOnce();
+  await waitFor(() => expect(onClose).toHaveBeenCalledOnce(), { timeout: 1500 });
 });
 
+it("supports close control and backdrop paths", async () => {
+  const onClose = vi.fn();
+  const user = userEvent.setup();
+  const { rerender } = render(<BookingOverlay open onClose={onClose} />);
+
+  await user.click(screen.getByLabelText("Close booking form"));
+  await waitFor(() => expect(onClose).toHaveBeenCalledOnce(), { timeout: 1500 });
+
+  onClose.mockClear();
+  rerender(<BookingOverlay open={false} onClose={onClose} />);
+  rerender(<BookingOverlay open onClose={onClose} />);
+  await user.click(screen.getByTestId("booking-scrim"));
+  await waitFor(() => expect(onClose).toHaveBeenCalledOnce(), { timeout: 1500 });
+});

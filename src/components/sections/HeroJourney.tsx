@@ -75,6 +75,36 @@ export function HeroJourney({ content, onBook }: HeroJourneyProps) {
     return () => context.revert();
   }, []);
 
+  useLayoutEffect(() => {
+    const button = root.current?.querySelector("[data-booking-cta]");
+    const global = document.querySelector("#global");
+    if (
+      !button ||
+      !global ||
+      prefersReducedMotion() ||
+      window.matchMedia("(max-width: 991px)").matches
+    ) return;
+
+    gsap.registerPlugin(ScrollTrigger);
+    const animation = gsap.fromTo(
+      button,
+      { y: 0 },
+      {
+        y: -239.5,
+        ease: "none",
+        scrollTrigger: {
+          trigger: global,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: true,
+        },
+      },
+    );
+    return () => {
+      animation.revert();
+    };
+  }, []);
+
   return (
     <section ref={root} id="hero" className={styles.hero + " hero_scroll-area"}>
       <img
@@ -129,9 +159,15 @@ export function HeroJourney({ content, onBook }: HeroJourneyProps) {
           />
         </div>
       </div>
-      <button className={styles.bookingButton} type="button" onClick={onBook}>
-        <span>Book the Flight</span>
-        <span className={styles.bookingButtonIcon}><PlaneIcon /></span>
+      <button data-booking-cta className={styles.bookingButton} type="button" onClick={onBook}>
+        <span className={styles.bookingButtonLabel}>
+          <span>Book the Flight</span>
+          <span aria-hidden="true">Book the Flight</span>
+        </span>
+        <span className={styles.bookingButtonIcon}>
+          <span><PlaneIcon /></span>
+          <span aria-hidden="true"><PlaneIcon /></span>
+        </span>
       </button>
     </section>
   );

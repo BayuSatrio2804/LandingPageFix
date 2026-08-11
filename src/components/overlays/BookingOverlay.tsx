@@ -1,13 +1,15 @@
 "use client";
 
 import {
+  useCallback,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   type ChangeEvent,
   type FormEvent,
-  type MouseEvent,
 } from "react";
+import { gsap } from "gsap";
 import { ArrowRightIcon, CloseIcon } from "@/components/icons";
 import { validateBooking } from "@/lib/booking/validate-booking";
 import type { BookingErrors, BookingInput } from "@/types/site";
@@ -27,20 +29,49 @@ const initialInput: BookingInput = {
 };
 
 export function BookingOverlay({ open, onClose }: BookingOverlayProps) {
+  const overlay = useRef<HTMLDivElement>(null);
+  const scrim = useRef<HTMLDivElement>(null);
   const panel = useRef<HTMLDivElement>(null);
+  const closeControl = useRef<HTMLButtonElement>(null);
+  const closing = useRef(false);
   const [input, setInput] = useState<BookingInput>(initialInput);
   const [errors, setErrors] = useState<BookingErrors>({});
   const [success, setSuccess] = useState(false);
+
+  const requestClose = useCallback(() => {
+    if (closing.current) return;
+    closing.current = true;
+    if (!panel.current || !scrim.current) {
+      onClose();
+      return;
+    }
+    gsap.timeline({ onComplete: onClose })
+      .to(panel.current, { yPercent: 110, duration: .7, ease: "power4.inOut" }, 0)
+      .to(scrim.current, { opacity: 0, duration: .7, ease: "power2.out" }, 0)
+      .to(closeControl.current, { opacity: 0, scale: .75, duration: .35, ease: "power2.out" }, 0);
+  }, [onClose]);
+
+  useLayoutEffect(() => {
+    if (!open || !overlay.current || !panel.current || !scrim.current) return;
+    closing.current = false;
+    const context = gsap.context(() => {
+      gsap.fromTo(scrim.current, { opacity: 0 }, { opacity: 1, duration: 1, ease: "power2.out" });
+      gsap.fromTo(panel.current, { yPercent: 110 }, { yPercent: 0, duration: 1, ease: "power4.inOut" });
+      gsap.fromTo(closeControl.current, { opacity: 0, scale: .75 }, { opacity: 1, scale: 1, duration: .6, delay: .45, ease: "back.out(1.7)" });
+    }, overlay);
+    return () => context.revert();
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
     const previous = document.activeElement as HTMLElement | null;
     const originalOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    document.body.setAttribute("data-booking-open", "");
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        onClose();
+        requestClose();
         return;
       }
       if (event.key !== "Tab" || !panel.current) return;
@@ -66,10 +97,11 @@ export function BookingOverlay({ open, onClose }: BookingOverlayProps) {
 
     return () => {
       document.body.style.overflow = originalOverflow;
+      document.body.removeAttribute("data-booking-open");
       document.removeEventListener("keydown", onKeyDown);
       previous?.focus();
     };
-  }, [open, onClose]);
+  }, [open, requestClose]);
 
   if (!open) return null;
 
@@ -88,14 +120,13 @@ export function BookingOverlay({ open, onClose }: BookingOverlayProps) {
     if (Object.keys(nextErrors).length === 0) setSuccess(true);
   };
 
-  const closeFromScrim = (event: MouseEvent<HTMLDivElement>) => {
-    if (event.target === event.currentTarget) onClose();
-  };
-
   return (
-    <div className={styles.overlay} onMouseDown={closeFromScrim}>
-      <div className={styles.scrim} aria-hidden="true" />
+    <div ref={overlay} className={styles.overlay}>
+      <div ref={scrim} className={styles.scrim} aria-hidden="true" data-testid="booking-scrim" onMouseDown={requestClose} />
       <div ref={panel} className={styles.bookingPanel} role="dialog" aria-modal="true" aria-labelledby="booking-title">
+        <button ref={closeControl} className={styles.closeButton} type="button" aria-label="Close booking form" onClick={requestClose}>
+          <CloseIcon />
+        </button>
         {success ? (
           <div className={styles.success}>
             <div>
@@ -107,9 +138,6 @@ export function BookingOverlay({ open, onClose }: BookingOverlayProps) {
           <>
             <div className={styles.bookingHeading}>
               <h2 id="booking-title">Contact</h2>
-              <button className={styles.closeButton} type="button" aria-label="Close booking form" onClick={onClose}>
-                <CloseIcon />
-              </button>
             </div>
             <form className={styles.bookingForm} onSubmit={submit} noValidate>
               <Field label="Name" placeholder="Type..." value={input.name} error={errors.name} onChange={update("name")} />
