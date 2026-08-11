@@ -117,6 +117,18 @@ The WebGL globe matches the target configuration:
 
 The existing static globe remains the mobile, reduced-motion, and WebGL failure fallback. Desktop uses the animated WebGL globe.
 
+## Interaction parity
+
+The benefits section is click-driven on desktop. Clicking a closed row closes the current row, opens the selected description from height 0 to auto over one second, rotates the row icon, and replaces the media with a one-second vertical reveal and scale transition. Clicking the open row closes it. The first row opens on initialization. Mobile keeps all benefit content available in document flow.
+
+Desktop navigation items contain two copies of each label. Hover moves the first copy upward, brings the second copy from below, and moves the translucent background layer upward. Entry lasts 1.2 seconds and return lasts 0.6 seconds.
+
+The fixed booking CTA also contains duplicate text and icon layers. Hover rolls text characters vertically with a 0.01-second stagger while the first plane icon exits toward the upper right and the second enters from the lower left. The motion lasts one second.
+
+Footer and contact links use the target's duplicate-character rollover. The first character set exits upward and the second enters from below over 0.8 seconds with a 0.01-second stagger.
+
+Opening the booking panel moves it from y percent 110 to 0 over one second, fades the overlay from opacity 0 to 1, replaces the fixed booking control with its close control, and locks body scrolling. Close actions reverse the same states and restore scrolling.
+
 ## Component changes
 
 `TransitionLayer` becomes a target-shaped preloader with the source text and mask behavior. Its timeline coordinates with hero window refs through a small opening-sequence controller rather than animating an unrelated full-screen panel.
@@ -170,6 +182,7 @@ Dynamic WebGL rasterization can vary by GPU even with identical scene data. Vali
 - Fly Anywhere uses the target's oversized moving globe, animated routes, city mask, fact-card passage, and footer resolution.
 - Frame-by-frame opening and scroll comparisons show no material visual or timing mismatch outside documented WebGL rasterization variance.
 - Every interactive and responsive state matches the target behavior under the same input sequence.
+- Benefits, navigation, booking CTA, booking overlay, footer links, menu, and keyboard paths use the target trigger, state order, duration, easing, and cleanup behavior.
 - Any remaining discrepancy is recorded with its exact frame, region, cause, and measured difference. The work is not complete while an unexplained material discrepancy remains.
 - Desktop document height and section boundaries match the target within normal browser rounding.
 - TypeScript, unit tests, end-to-end tests, and `npm run build` pass.
