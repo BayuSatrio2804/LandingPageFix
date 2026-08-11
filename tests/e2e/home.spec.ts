@@ -44,6 +44,42 @@ test("renders a fullscreen, overflow-safe journey with working booking", async (
   await expect(page.locator("#contact")).toBeVisible();
 });
 
+test("matches the measured desktop section topology", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop", "Desktop geometry contract");
+
+  const geometry = await page.evaluate(() => {
+    const top = (selector: string) => {
+      const element = document.querySelector(selector);
+      if (!element) throw new Error(`Missing ${selector}`);
+      return element.getBoundingClientRect().top + window.scrollY;
+    };
+
+    return {
+      hero: top("#hero"),
+      flight: top("#flight"),
+      benefits: top("#benefits"),
+      data: top("#data"),
+      global: top("#global"),
+      contact: top("#contact"),
+      documentHeight: document.documentElement.scrollHeight,
+    };
+  });
+
+  const expected = {
+    hero: 0,
+    flight: 3600,
+    benefits: 7200,
+    data: 8100,
+    global: 8196,
+    contact: 10416,
+    documentHeight: 10896,
+  };
+
+  for (const [key, value] of Object.entries(expected)) {
+    expect(Math.abs(geometry[key as keyof typeof geometry] - value)).toBeLessThanOrEqual(2);
+  }
+});
+
 test("compact navigation opens and closes", async ({ page }) => {
   test.skip((page.viewportSize()?.width ?? 0) > 390, "Mobile viewport only");
 

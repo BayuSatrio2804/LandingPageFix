@@ -6,7 +6,6 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { BookingOverlay } from "@/components/overlays/BookingOverlay";
 import { AboutSection } from "@/components/sections/AboutSection";
-import { AircraftSpecs } from "@/components/sections/AircraftSpecs";
 import { BenefitsSection } from "@/components/sections/BenefitsSection";
 import { FleetJourney } from "@/components/sections/FleetJourney";
 import { FlightDataStrip } from "@/components/sections/FlightDataStrip";
@@ -30,7 +29,6 @@ export function HomeExperience({ content }: { content: SiteContent }) {
           <HeroJourney content={content.hero} onBook={openBooking} />
           <AboutSection content={content.about} />
           <FleetJourney aircraft={content.aircraft} />
-          <AircraftSpecs aircraft={content.aircraft} />
           <BenefitsSection benefits={content.benefits} />
           <FlightDataStrip content={content.flightData} />
           <GlobalJourney content={content.global} />

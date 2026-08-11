@@ -24,6 +24,16 @@ it("assembles the source sections inside one Barba container", async () => {
   ]);
 
   expect(container.querySelectorAll("[data-moving-logo]")).toHaveLength(1);
+  expect(
+    barbaContainers[0].querySelectorAll(
+      ':scope > section[aria-label="Aircraft specifications"]',
+    ),
+  ).toHaveLength(0);
+  expect(
+    barbaContainers[0].querySelector(
+      '#flight [aria-label="Aircraft specifications"]',
+    ),
+  ).not.toBeNull();
 
   for (const anchor of container.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')) {
     expect(document.querySelector(anchor.hash)).not.toBeNull();

@@ -3,6 +3,7 @@
 import { useLayoutEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { AircraftSpecs } from "@/components/sections/AircraftSpecs";
 import type { SiteContent } from "@/types/site";
 import styles from "@/components/experience/experience.module.css";
 
@@ -35,8 +36,8 @@ export function FleetJourney({ aircraft }: { aircraft: SiteContent["aircraft"] }
           <div><h3>{aircraft.subtitle}</h3><p className={styles.model}>{aircraft.model}</p></div>
           <p>{aircraft.description}</p>
         </div>
+        <AircraftSpecs aircraft={aircraft} embedded />
       </div>
     </section>
   );
 }
-

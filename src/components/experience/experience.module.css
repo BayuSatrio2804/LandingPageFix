@@ -293,9 +293,10 @@
 
 .about {
   position: relative;
-  min-height: 1220px;
-  margin-top: -900px;
-  padding: 900px var(--page-gutter) 110px;
+  height: 200vh;
+  min-height: 0;
+  margin-top: -100vh;
+  padding: 50vh var(--page-gutter) 110px;
   overflow: hidden;
   color: #fff;
   background: #79c7ea;
@@ -463,6 +464,15 @@
   padding: 10vh var(--page-gutter);
   color: #312726;
   background: #fff8ed;
+}
+
+.specsEmbedded {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  min-height: 0;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .specGrid {
