@@ -782,51 +782,144 @@
   position: relative;
   height: 300vh;
   color: #fff;
-  background: #312726;
+  background: linear-gradient(#312726 0%, #2d2423 11.79%, #292120 21.38%, #251e1d 29.12%, #211a1a 35.34%, #1d1716 40.37%, #181313 44.56%, #141010 48.24%, #100d0c 51.76%, #0c0a0a 55.44%, #090707 59.63%, #060505 64.66%, #030303 70.88%, #020101 78.62%, #000 88.21%, #000 100%);
+}
+
+.globalContainer {
+  position: relative;
+  width: calc(100% - 2 * var(--page-gutter));
+  height: 100%;
+  margin-inline: auto;
 }
 
 .globalStage {
-  background: radial-gradient(circle at 50% 72%, #665854 0%, #312726 55%);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #241b1a;
 }
 
-.globalTop {
+.globalTitleMotion {
   position: absolute;
-  z-index: 3;
-  inset: 8vh var(--page-gutter) auto;
-  display: grid;
-  grid-template-columns: .7fr 1.3fr;
-  gap: 9vw;
+  top: 0;
+  left: calc(-1 * var(--page-gutter));
+  z-index: 0;
+  width: 100vw;
+  height: 420px;
+  font-size: 14.4px;
+  will-change: transform;
 }
 
-.globalTop h2 {
+.globalWord {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 362.4px;
+}
+
+.globalWord svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cityMask {
+  --mask-size: 100% 100%;
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: 57.692% 42.308%;
+  align-items: center;
+  mask-image: url("/assets/global/city-mask.webp");
+  mask-position: 50% 50%;
+  mask-repeat: no-repeat;
+  mask-size: var(--mask-size);
+  will-change: mask-size;
+}
+
+.globalPrompt {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 18px;
+  width: 348px;
+  margin-right: 60px;
+}
+
+.globalPrompt h2 {
+  font-family: var(--font-expanded), Arial, sans-serif;
   font-size: 24px;
   line-height: 1;
   letter-spacing: -.064em;
+  white-space: nowrap;
+}
+
+.globalPrompt::after,
+.globalPrompt::before {
+  height: 1px;
+  flex: 1;
+  background: rgb(255 255 255 / 28%);
+  content: "";
+}
+
+.globalPrompt span {
+  order: 2;
+  width: 22px;
+}
+
+.globalPrompt::after {
+  order: 3;
 }
 
 .cities {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px 18px;
+  height: 240px;
+  overflow: hidden;
 }
 
 .city {
-  font-size: 15px;
-  line-height: 1;
+  color: rgb(255 255 255 / 8%);
+  font-family: var(--font-expanded), Arial, sans-serif;
+  font-size: 24px;
+  line-height: 36px;
+  letter-spacing: -.05em;
 }
 
 .city h3 {
   font: inherit;
 }
 
+.city:nth-child(7n) {
+  color: #fff;
+}
+
 .globeWrap {
   position: absolute;
   z-index: 1;
-  bottom: -22vh;
-  left: 50%;
-  width: min(72vw, 900px);
-  aspect-ratio: 1;
-  transform: translateX(-50%);
+  top: 336px;
+  left: calc(50% - 264px);
+  width: 528px;
+  height: 528px;
+  background: #000;
+  will-change: transform;
+}
+
+.globeSurface {
+  --mask-x: 50%;
+  position: absolute;
+  inset: 0;
+  transform: scale(1.58);
+  mask-image: url("/assets/global/globe-over.webp");
+  mask-position: var(--mask-x) 50%;
+  mask-repeat: no-repeat;
+  mask-size: cover;
+  will-change: mask-position;
 }
 
 .globeCanvas,
@@ -845,86 +938,160 @@
   object-fit: contain;
 }
 
+.factoidWrapper {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+}
+
 .factCard {
   position: absolute;
-  z-index: 4;
-  top: 27vh;
-  left: var(--page-gutter);
-  width: min(33vw, 440px);
-  padding: 34px;
+  top: 156px;
+  left: 180px;
+  width: 348px;
+  height: 648px;
+  padding: 4px;
   color: #312726;
-  background: #fff;
-  border-radius: 24px;
+  background: #fff8ed;
 }
 
 .factCard h3 {
-  margin-bottom: 8px;
+  width: 280px;
   font-family: var(--font-expanded), Arial, sans-serif;
-  font-size: 58px;
-  line-height: .9;
-  letter-spacing: -.07em;
+  font-size: 72px;
+  font-weight: 500;
+  line-height: .86;
+  letter-spacing: -.08em;
 }
 
 .factCard h4 {
-  margin-bottom: 72px;
+  position: absolute;
+  top: 330px;
+  left: 12px;
   font-size: 11px;
 }
 
 .factCard p {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  left: 12px;
   font-size: 13px;
   line-height: 1.3;
+}
+
+.factBarcode {
+  position: absolute;
+  top: 12px;
+  right: 0;
+  width: 24px;
+  height: 128px;
+  background: repeating-linear-gradient(90deg, #312726 0 1px, transparent 1px 2px);
+}
+
+.factMark {
+  position: absolute;
+  bottom: 92px;
+  left: 12px;
+  font-family: var(--font-expanded), Arial, sans-serif;
+  font-size: 34px;
+}
+
+.globalFooter {
+  position: absolute;
+  top: calc(100% - 480px);
+  right: 0;
+  left: 0;
+  z-index: 6;
+  height: 480px;
+}
+
+.globalFooter .footer {
+  padding-inline: 0;
 }
 
 .footer {
   position: relative;
   z-index: 6;
-  min-height: 480px;
-  margin-top: -480px;
-  padding: 48px var(--page-gutter) 30px;
+  height: 480px;
+  min-height: 0;
+  margin-top: 0;
+  padding: 36px var(--page-gutter);
   color: #fff;
-  background: linear-gradient(180deg, transparent, rgb(24 18 17 / 90%) 38%, #211817 100%);
+  background: transparent;
 }
 
 .footerGrid {
   display: grid;
-  grid-template-columns: 1.1fr .9fr;
-  gap: 9vw;
+  grid-template-columns: 528px 348px;
+  justify-content: space-between;
   height: 100%;
 }
 
 .footerStatement {
-  max-width: 440px;
-  font-size: 36px;
-  line-height: .95;
-  letter-spacing: -.07em;
+  width: 228px;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: -.064em;
 }
 
 .footerRight {
-  display: grid;
-  align-content: end;
-  gap: 20px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 
-.footerRight h4 {
-  font-size: 12px;
+.footerContacts {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .footerLink {
   width: fit-content;
-  font-size: 22px;
+  font-size: 16px;
   line-height: 1;
-  border-bottom: 1px solid rgb(255 255 255 / 45%);
+}
+
+.footerInquiry {
+  display: grid;
+  grid-template-columns: 168px 168px;
+  gap: 12px;
+  margin-top: 44px;
+}
+
+.footerInquiry span {
+  align-self: end;
+  width: 24px;
+  height: 1px;
+  background: rgb(255 255 255 / 55%);
+}
+
+.footerInquiry h4 {
+  justify-self: end;
+  font-size: 10px;
+  line-height: 1.2;
+  text-align: right;
 }
 
 .footerBottom {
   position: absolute;
   right: var(--page-gutter);
-  bottom: 28px;
+  bottom: 36px;
   left: var(--page-gutter);
-  display: flex;
-  justify-content: space-between;
-  gap: 24px;
+  display: grid;
+  grid-template-columns: 270px 1fr 168px 168px;
+  gap: 12px;
+  color: #655d5b;
   font-size: 10px;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.footerBottom > :nth-child(4) {
+  justify-self: end;
 }
 
 .overlay {

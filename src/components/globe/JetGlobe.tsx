@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { AmbientLight } from "three";
+import { Color } from "three";
+
 import styles from "@/components/experience/experience.module.css";
+import { createFlightRoutes, createRoutePoints } from "@/lib/globe/flight-routes";
 
 export interface JetGlobeProps {
   reducedMotion?: boolean;
@@ -10,15 +12,20 @@ export interface JetGlobeProps {
 }
 
 const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
+const desktopQuery = "(min-width: 992px)";
 
-function subscribeToReducedMotion(onStoreChange: () => void) {
-  const media = window.matchMedia(reducedMotionQuery);
+function subscribe(query: string, onStoreChange: () => void) {
+  const media = window.matchMedia(query);
   media.addEventListener("change", onStoreChange);
   return () => media.removeEventListener("change", onStoreChange);
 }
 
-function getReducedMotionSnapshot() {
-  return window.matchMedia(reducedMotionQuery).matches;
+function seededRandom(seed = 650): () => number {
+  let state = seed >>> 0;
+  return () => {
+    state = (state * 1664525 + 1013904223) >>> 0;
+    return state / 4294967296;
+  };
 }
 
 export function JetGlobe({
@@ -28,15 +35,19 @@ export function JetGlobe({
   const container = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(false);
   const mediaReduced = useSyncExternalStore(
-    subscribeToReducedMotion,
-    getReducedMotionSnapshot,
+    (change) => subscribe(reducedMotionQuery, change),
+    () => window.matchMedia(reducedMotionQuery).matches,
     () => false,
   );
-  const staticMode = reducedMotion || mediaReduced;
+  const desktop = useSyncExternalStore(
+    (change) => subscribe(desktopQuery, change),
+    () => window.matchMedia(desktopQuery).matches,
+    () => true,
+  );
+  const staticMode = reducedMotion || mediaReduced || !desktop;
 
   useEffect(() => {
-    if (staticMode) return;
-    if (!container.current) return;
+    if (staticMode || !container.current) return;
     if (!("WebGLRenderingContext" in window)) {
       queueMicrotask(() => setFailed(true));
       return;
@@ -45,22 +56,49 @@ export function JetGlobe({
     let disposed = false;
     let observer: ResizeObserver | undefined;
     let destroy: (() => void) | undefined;
+    const routes = createFlightRoutes(10, seededRandom());
+    const points = createRoutePoints(routes);
 
     void import("globe.gl")
       .then(({ default: Globe }) => {
         if (disposed || !container.current) return;
+
         const globe = new Globe(container.current)
           .backgroundColor("rgba(0,0,0,0)")
           .globeImageUrl("/assets/global/globe-map.svg")
-          .showAtmosphere(true)
-          .atmosphereColor("#fff8ed")
-          .atmosphereAltitude(0.16);
+          .showAtmosphere(false)
+          .arcsData(routes)
+          .arcColor("color")
+          .arcStroke(0.5)
+          .arcDashLength(0.6)
+          .arcDashGap(0.2)
+          .arcDashAnimateTime(8000)
+          .arcsTransitionDuration(0)
+          .pointsData(points)
+          .pointColor(() => "#7A716E")
+          .pointAltitude(0)
+          .pointRadius(0.5)
+          .pointResolution(8)
+          .pointsTransitionDuration(0);
 
-        globe.scene().add(new AmbientLight("#fff8ed", 1.25));
+        const material = globe.globeMaterial() as unknown as {
+          shininess: number;
+          specular: Color;
+          needsUpdate: boolean;
+        };
+        material.shininess = 0;
+        material.specular = new Color(0);
+        material.needsUpdate = true;
+
         const controls = globe.controls();
+        globe.pointOfView({ altitude: 2 }, 0);
+        controls.enableZoom = false;
+        controls.enablePan = false;
+        const polarAngle = controls.getPolarAngle();
+        controls.minPolarAngle = polarAngle;
+        controls.maxPolarAngle = polarAngle;
         controls.autoRotate = true;
-        controls.autoRotateSpeed = 0.34;
-        controls.enableDamping = true;
+        controls.autoRotateSpeed = 2;
 
         const resize = () => {
           if (!container.current) return;

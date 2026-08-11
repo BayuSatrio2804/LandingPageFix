@@ -3,7 +3,6 @@
 import { useCallback, useState } from "react";
 import { ExperienceShell } from "@/components/experience/ExperienceShell";
 import { SiteHeader } from "@/components/layout/SiteHeader";
-import { SiteFooter } from "@/components/layout/SiteFooter";
 import { BookingOverlay } from "@/components/overlays/BookingOverlay";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { BenefitsSection } from "@/components/sections/BenefitsSection";
@@ -31,8 +30,7 @@ export function HomeExperience({ content }: { content: SiteContent }) {
           <FleetJourney aircraft={content.aircraft} />
           <BenefitsSection benefits={content.benefits} />
           <FlightDataStrip content={content.flightData} />
-          <GlobalJourney content={content.global} />
-          <SiteFooter contact={content.contact} />
+          <GlobalJourney content={content.global} contact={content.contact} />
         </main>
         <BookingOverlay open={bookingOpen} onClose={closeBooking} />
       </div>
