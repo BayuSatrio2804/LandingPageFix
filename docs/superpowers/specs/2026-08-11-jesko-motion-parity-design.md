@@ -6,16 +6,20 @@ Date: 2026-08-11
 
 This pass fixes the homepage opening sequence, hero scroll, moving logo, and the transitions that join the hero, About, fleet, specifications, benefits, and global scenes. Content, booking behavior, and existing responsive coverage stay in scope, but this pass does not add routes or backend services.
 
+This document supersedes the related motion and section-topology descriptions in the 2026-08-10 clone design. Unchanged content and interaction requirements from that design still apply.
+
 The target remains `https://jeskojets.com/`. Desktop parity uses a 1440 by 900 viewport. Tablet and mobile checks use 768 by 1024 and 390 by 844.
 
 ## Evidence
 
-Runtime inspection and frame sampling found four structural differences:
+Runtime inspection and frame sampling found six structural differences:
 
 - The target scales `.hero-w_bg` from 1 to 6.5 and `.hero-s` from 1 to 8 across the hero scroll. The clone scales individual image layers only to about 1.9 or 2.15.
 - The target translates `.sky-bg_hero` from 0vh to 100vh. The clone scales the sky to 1.35 and moves it by only negative 8 percent.
 - The target document is 10,896 pixels tall at 1440 by 900. The clone is 11,911 pixels tall. The clone renders aircraft specifications as a separate section and gives the About bridge too much flow height.
 - The target uses one `.link-logo` element. It starts in the center of the aircraft window at `translateY(44vh) scale(1.25)` and reaches the header at `translateY(0) scale(1)` by the end of the hero scroll. The clone uses separate header and hero logos.
+- The target turns the full-size Gulfstream image into the aircraft specification view inside one sticky fleet scene. The clone ends its plane movement, then mounts specifications as a separate page section.
+- The target's globe enters at twice its wrapper size, contains a 1.58-scale WebGL globe, rotates at speed 2, and draws animated flight arcs. The clone enters below full size, rotates at speed 0.34, and has no animated routes.
 
 ## Approaches considered
 
@@ -77,6 +81,42 @@ At 1440 by 900, the assembled document follows the target coordinates:
 
 The sky layer links hero and About. The About wrapper travels through the shared transition instead of appearing as a separate blue block. Fleet and specifications share one sticky timeline. Benefits starts as the fleet scene resolves, without a blank or independent specification viewport between them.
 
+## Fleet-to-specification transformation
+
+The Gulfstream visual and its specifications are two states of one 3,600-pixel sticky fleet journey. The plane does not stop before an unrelated specifications page appears.
+
+The aircraft begins large enough to enter nose-first through the viewport. During the main fleet progression, the plane scales from 1 to 0.4 and moves from y percent 0 to negative 15. This runs from the target's `25% center` trigger to `85% bottom` with scrub 1.2.
+
+The last part of the fleet scroll performs the visual handoff:
+
+- The aircraft image mask changes from `100% 150%` to `100% 0%`.
+- The blueprint mask changes from `100% 0%` at mask y `200%` to `100% 150%` at mask y `50%`.
+- Both mask timelines run from `85% bottom` to `bottom bottom` with linear scrub.
+- Statistics, Gulfstream 650ER identity, and aircraft detail copy occupy the same sticky composition and become readable as the blueprint replaces the plane.
+
+At the end of the fleet journey, the aircraft has fully yielded to the narrow vertical cabin blueprint and the three-column specification layout. Benefits begins immediately after this completed state.
+
+## Fly Anywhere and animated globe
+
+The global section remains a 300vh scroll journey with one sticky 100dvh stage. The top city scene, title, globe, fact card, and footer move through the same stage.
+
+At 1440 by 900, the globe wrapper has a 528-pixel base size. It enters at `translateY(135%) scale(2)` and settles at `translateY(0) scale(1)` across the global scroll. The WebGL globe inside the wrapper uses scale 1.58. Its effective rendered diameter is about 1,669 pixels at the start and 834 pixels at the end, so the opening globe is intentionally cropped by the viewport.
+
+The `Fly anywhere` title starts 33.333em lower and rises to its final position. The city field begins fully visible and its mask height scrubs from `100%` to `0%` while city names change through the masked list. The flight fact card passes over the globe before the footer becomes the final composition.
+
+The WebGL globe matches the target configuration:
+
+- No atmosphere layer.
+- Ten generated flight arcs with color `#7A716E`.
+- Arc stroke 0.5, dash length 0.6, dash gap 0.2, and dash animation time 8,000ms.
+- A point at both ends of every route, using radius 0.5 and the same route color.
+- Auto-rotation enabled at speed 2.
+- Zoom and pan disabled.
+- Polar angle locked while horizontal rotation remains active.
+- Globe material has no shininess or specular highlight.
+
+The existing static globe remains the mobile, reduced-motion, and WebGL failure fallback. Desktop uses the animated WebGL globe.
+
 ## Component changes
 
 `TransitionLayer` becomes a target-shaped preloader with the source text and mask behavior. Its timeline coordinates with hero window refs through a small opening-sequence controller rather than animating an unrelated full-screen panel.
@@ -86,6 +126,10 @@ The sky layer links hero and About. The About wrapper travels through the shared
 `HeroJourney` groups the cabin layers so GSAP can apply the measured 6.5 scale to the full composition. It keeps the window panel, both knob assets, and front overlay as separate nodes for the opening timeline.
 
 `FleetJourney` owns the final specifications scene and renders `AircraftSpecs` inside its sticky progression. `HomeExperience` no longer mounts `AircraftSpecs` as an independent flow section.
+
+`FleetJourney` also owns the aircraft and blueprint masks. Both states stay mounted so the final scroll interval can switch through complementary mask sizes without layout movement.
+
+`GlobalJourney` uses the measured `scale(2)` to `scale(1)` wrapper timeline and the 1.58 internal globe scale. `JetGlobe` adds target-style dashed routes and endpoint dots, raises auto-rotation speed to 2, removes atmosphere, disables zoom and pan, and locks vertical orbit.
 
 The About bridge uses the target overlap and parallax distances. Page-level CSS sets the measured desktop section positions without adding spacer sections.
 
@@ -98,7 +142,10 @@ Automated tests will assert:
 - The opening sequence contains the target text, mask, window, knob, and overlay states.
 - First and repeat visits select three-second and one-second timing.
 - Aircraft specifications render inside the fleet journey.
+- The plane and blueprint expose complementary mask hooks for the final fleet scroll interval.
 - The desktop section order does not include a standalone specification spacer.
+- The global timeline uses the target globe scale and vertical travel.
+- The WebGL globe config includes animated routes, endpoint dots, auto-rotation speed 2, disabled zoom and pan, and no atmosphere.
 - Reduced-motion mode starts in the readable open-window state.
 
 Browser verification will record the target and clone from navigation through the opening sequence, then sample the complete scroll at matching progress values. Screenshots will cover the opening sequence, hero at 0, 25, 50, 75, and 100 percent, every section boundary, and the footer. Desktop, tablet, and mobile full-page screenshots will be regenerated after the motion checks pass.
@@ -111,5 +158,7 @@ Browser verification will record the target and clone from navigation through th
 - Hero zoom reaches the target full-frame state, with no cabin window visible at completion.
 - The sky moves through the scene at the target rate.
 - About, fleet, specifications, benefits, and global scenes read as one continuous scroll journey.
+- The Gulfstream aircraft transforms into its blueprint and specification state during the final fleet scroll interval.
+- Fly Anywhere uses the target's oversized moving globe, animated routes, city mask, fact-card passage, and footer resolution.
 - Desktop document height and section boundaries match the target within normal browser rounding.
 - TypeScript, unit tests, end-to-end tests, and `npm run build` pass.
