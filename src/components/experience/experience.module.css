@@ -167,7 +167,16 @@
   pointer-events: none;
 }
 
-.heroBack,
+.heroBack {
+  position: absolute;
+  inset: -14.3%;
+  width: 128.6%;
+  height: 128.6%;
+  max-width: none;
+  object-fit: cover;
+  z-index: 2;
+}
+
 .heroFront,
 .heroFrontOver {
   position: absolute;
@@ -177,8 +186,6 @@
   max-width: none;
   object-fit: cover;
 }
-
-.heroBack { z-index: 2; }
 
 .heroSky {
   position: absolute;
@@ -302,11 +309,11 @@
   position: fixed;
   z-index: 150;
   bottom: 36px;
-  left: calc(50% - 94.890625px);
+  left: calc(50% - 130px);
   display: flex;
   align-items: center;
   gap: 8px;
-  width: 189.78125px;
+  width: 260px;
   height: 47.984375px;
   padding: 4px 6px 4px 20px;
   color: #312726;
@@ -330,7 +337,7 @@
 }
 
 .bookingButtonLabel {
-  min-width: 104px;
+  min-width: 176px;
 }
 
 .bookingButtonIcon {
@@ -551,7 +558,7 @@
   width: 100%;
   height: 177.7778vh;
   max-width: none;
-  object-fit: cover;
+  object-fit: contain;
   filter: drop-shadow(0 42px 50px rgb(49 39 38 / 22%));
   transform: translateY(-50%);
   mask-image: linear-gradient(#000, #000);
@@ -996,16 +1003,17 @@
   align-items: center;
   justify-self: end;
   gap: 18px;
-  width: 348px;
+  width: 420px;
   margin-right: 60px;
 }
 
 .globalPrompt h2 {
+  width: 260px;
+  flex-shrink: 0;
   font-family: var(--font-expanded), Arial, sans-serif;
   font-size: 24px;
-  line-height: 1;
+  line-height: 1.15;
   letter-spacing: -.064em;
-  white-space: nowrap;
 }
 
 .globalPrompt::after,
@@ -1028,10 +1036,17 @@
 .cities {
   height: 240px;
   overflow: hidden;
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 35%, #000 65%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 35%, #000 65%, transparent 100%);
+}
+
+.citiesTrack {
+  display: flex;
+  flex-direction: column;
 }
 
 .city {
-  color: rgb(255 255 255 / 8%);
+  color: #fff;
   font-family: var(--font-expanded), Arial, sans-serif;
   font-size: 24px;
   line-height: 36px;
@@ -1042,9 +1057,6 @@
   font: inherit;
 }
 
-.city:nth-child(7n) {
-  color: #fff;
-}
 
 .globeWrap {
   position: absolute;
@@ -1427,10 +1439,10 @@
 .preloaderWindow,
 .preloaderWindowOver {
   position: absolute;
-  inset: -14.3%;
+  inset: 5%;
   z-index: 3;
-  width: 128.6%;
-  height: 128.6%;
+  width: 90%;
+  height: 90%;
   max-width: none;
   object-fit: cover;
   transform-origin: 50% 50%;
@@ -1608,7 +1620,12 @@
     height: 186.58vh;
   }
 
-  .heroBack,
+  .heroBack {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
   .heroFront,
   .heroFrontOver {
     inset: 0;
@@ -1616,29 +1633,17 @@
     height: 100%;
   }
 
-  .heroKnob {
-    top: 20.835%;
-    width: 64%;
-    clip-path: none;
-  }
-
   .preloaderWindow,
   .preloaderWindowOver {
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
-
-  .preloaderKnob {
-    top: 20.835%;
-    width: 64%;
-    clip-path: none;
+    inset: 5%;
+    width: 90%;
+    height: 90%;
   }
 
   .bookingButton {
     bottom: max(32.25px, env(safe-area-inset-bottom));
-    left: calc(50% - 122.1875px);
-    width: 244.375px;
+    left: calc(50% - 145px);
+    width: 290px;
     height: 64.5px;
     padding: 2px 7px 2px 22px;
     border-width: 6px;
@@ -1836,12 +1841,24 @@
   }
 
   .cities {
+    height: auto;
+    overflow: visible;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .citiesTrack {
+    display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 9px;
   }
 
   .city {
     font-size: 11px;
+  }
+
+  .cityDuplicate {
+    display: none;
   }
 
   .globeWrap {

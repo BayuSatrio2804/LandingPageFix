@@ -17,7 +17,17 @@ export function TransitionLayer() {
       aria-hidden="true"
     >
       <div className={styles.preloaderScene}>
-        <img className={styles.preloaderSky} src="/assets/hero/sky-hero.webp" alt="" />
+        <video
+          className={styles.preloaderSky}
+          src="/assets/hero/sky-hero.mp4"
+          poster="/assets/hero/sky-hero.webp"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+        />
         <div className={styles.preloaderShade} />
         <img
           className={styles.preloaderWindow}
@@ -26,28 +36,16 @@ export function TransitionLayer() {
           alt=""
         />
         <img
-          className={styles.preloaderKnob}
-          data-window-knob
-          src="/assets/hero/window-knob.webp"
-          alt=""
-        />
-        <img
-          className={styles.preloaderKnob + " " + styles.preloaderKnobSecond}
-          data-window-knob-2
-          src="/assets/hero/window-knob-2.webp"
-          alt=""
-        />
-        <img
           className={styles.preloaderWindowOver}
           data-window-front-over
-          src="/assets/hero/hero-front-over.webp"
+          src="/assets/hero/hero-front-over.svg"
           alt=""
         />
       </div>
       <div className={styles.preloaderBackground} data-preloader-bg />
       <div className={styles.preloaderLockup}>
-        <p data-preloader-line>Jesko Jets</p>
-        <p data-preloader-line>Private jet charter worldwide</p>
+        <p data-preloader-line>Dutabahari Menara Line</p>
+        <p data-preloader-line>Transportasi laut oil, fuel &amp; Ro-Ro</p>
       </div>
     </div>
   );

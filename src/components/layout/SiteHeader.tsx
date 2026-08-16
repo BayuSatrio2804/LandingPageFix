@@ -1,40 +1,45 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { LogoWordmark, MenuIcon } from "@/components/icons";
+import { DmlWordmark, MenuIcon, CloseIcon, ArrowRightIcon } from "@/components/icons";
+import { primaryNav } from "@/content/dml-content";
+import { externalLinks } from "@/lib/external-links";
 import { JESKO_MOTION } from "@/lib/motion/jesko-motion";
 import { prefersReducedMotion } from "@/lib/motion/reduced-motion";
-import type { NavItem, SiteContent } from "@/types/site";
-import styles from "@/components/experience/experience.module.css";
+import { useMagnetic } from "@/components/motion/useMagnetic";
+import styles from "@/components/dml/dml.module.css";
 
-interface SiteHeaderProps {
-  navigation: NavItem[];
-  contact: SiteContent["contact"];
-}
+const DESKTOP_QUERY = "(min-width: 992px)";
 
-function HoverCopy({ label }: { label: string }) {
+function isDarkSection(el: Element): boolean {
   return (
-    <span className={styles.hoverCopy} data-hover-copy>
-      <span>{label}</span>
-      <span aria-hidden="true">{label}</span>
-    </span>
+    el.getAttribute("data-header-theme") === "dark" ||
+    el.className.includes("sectionDark") ||
+    el.className.includes("innerHero")
   );
 }
 
-export function SiteHeader({ navigation, contact }: SiteHeaderProps) {
-  const header = useRef<HTMLElement>(null);
+export function SiteHeader() {
+  const pathname = usePathname();
+  const headerRef = useRef<HTMLElement>(null);
+  const logoRef = useRef<HTMLAnchorElement>(null);
+  const bookCtaRef = useRef<HTMLAnchorElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isDarkTheme, setIsDarkTheme] = useState(false);
 
-  useLayoutEffect(() => {
-    if (!header.current) return;
-    const logo = header.current.querySelector("[data-moving-logo]");
-    const hero = document.querySelector(".hero_scroll-area");
-    if (!logo || !hero) return;
+  useMagnetic(bookCtaRef);
 
-    if (prefersReducedMotion()) {
-      gsap.set(logo, { y: JESKO_MOTION.logo.y[1], scale: JESKO_MOTION.logo.scale[1] });
+  useEffect(() => {
+    const logo = logoRef.current;
+    if (!logo) return;
+
+    const heroScrollArea = document.querySelector(".hero_scroll-area");
+    if (!heroScrollArea || prefersReducedMotion() || !window.matchMedia(DESKTOP_QUERY).matches) {
+      gsap.set(logo, { y: 0, scale: 1 });
       return;
     }
 
@@ -42,66 +47,83 @@ export function SiteHeader({ navigation, contact }: SiteHeaderProps) {
     const context = gsap.context(() => {
       gsap.fromTo(
         logo,
-        {
-          y: JESKO_MOTION.logo.y[0],
-          scale: JESKO_MOTION.logo.scale[0],
-          translateZ: 10,
-        },
+        { y: JESKO_MOTION.logo.y[0], scale: JESKO_MOTION.logo.scale[0] },
         {
           y: JESKO_MOTION.logo.y[1],
           scale: JESKO_MOTION.logo.scale[1],
-          translateZ: 10,
           ease: "none",
           scrollTrigger: {
-            trigger: hero,
+            trigger: heroScrollArea,
             start: "top top",
             end: "bottom bottom",
             scrub: true,
           },
         },
       );
-    }, header);
+    });
 
     return () => context.revert();
-  }, []);
+  }, [pathname]);
 
-  useLayoutEffect(() => {
-    if (!header.current) return;
-    gsap.registerPlugin(ScrollTrigger);
-    const setTheme = (theme: "light" | "dark") => {
-      if (header.current) header.current.dataset.theme = theme;
-    };
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+
+    const items = document.querySelectorAll("[data-nav-item], [data-book-cta]");
+    if (items.length === 0) return;
+
     const context = gsap.context(() => {
-      const fleet = document.querySelector("#flight");
-      const global = document.querySelector("#global");
-      if (fleet) {
-        ScrollTrigger.create({
-          trigger: fleet,
-          start: "75% top",
-          onEnter: () => setTheme("dark"),
-          onLeaveBack: () => setTheme("light"),
-        });
-      }
-      if (global) {
-        ScrollTrigger.create({
-          trigger: global,
-          start: "top top",
-          onEnter: () => setTheme("light"),
-          onLeaveBack: () => setTheme("dark"),
-        });
-      }
-    }, header);
+      gsap.fromTo(
+        items,
+        { opacity: 0, y: -12 },
+        { opacity: 1, y: 0, duration: 0.5, stagger: 0.06, ease: "power2.out" },
+      );
+    });
+
     return () => context.revert();
-  }, []);
+  }, [pathname]);
+
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+
+    let ticking = false;
+
+    const updateTheme = () => {
+      ticking = false;
+      const line = header.offsetHeight + 2;
+      const sections = document.querySelectorAll("section");
+      for (const section of sections) {
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= line && rect.bottom > line) {
+          setIsDarkTheme(isDarkSection(section));
+          return;
+        }
+      }
+      setIsDarkTheme(false);
+    };
+
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(updateTheme);
+    };
+
+    updateTheme();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     if (!menuOpen) {
       document.body.style.overflow = "";
-      document.body.removeAttribute("data-lenis-prevent");
       return;
     }
     document.body.style.overflow = "hidden";
-    document.body.setAttribute("data-lenis-prevent", "");
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") setMenuOpen(false);
     };
@@ -109,53 +131,90 @@ export function SiteHeader({ navigation, contact }: SiteHeaderProps) {
     return () => {
       document.removeEventListener("keydown", closeOnEscape);
       document.body.style.overflow = "";
-      document.body.removeAttribute("data-lenis-prevent");
     };
   }, [menuOpen]);
 
   return (
     <>
-      <header ref={header} className={styles.header} data-theme="light">
-        <nav className={styles.desktopNav} aria-label="Primary">
-          {navigation.map((item) => (
-            <a className={styles.navLink} href={item.href} key={item.href}>
-              <HoverCopy label={item.label} />
-            </a>
+      <header ref={headerRef} className={styles.header} data-theme={isDarkTheme ? "dark" : undefined}>
+        <Link ref={logoRef} href="/" className={styles.headerLogo} aria-label="PT Dutabahari Menara Line — Beranda">
+          <DmlWordmark />
+        </Link>
+        <nav className={styles.headerNav} aria-label="Utama">
+          {primaryNav.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={styles.navLink}
+              data-active={pathname === item.href || pathname.startsWith(item.href + "/")}
+              data-nav-item
+            >
+              {item.label}
+            </Link>
           ))}
         </nav>
-        <div className={styles.desktopContact}>
-          <a className={styles.navLink} href={contact.phoneHref}><HoverCopy label={contact.phoneLabel} /></a>
-          <a className={styles.navLink} href={"mailto:" + contact.email}><HoverCopy label={contact.email} /></a>
-        </div>
-        <a
-          className={styles.movingLogo}
-          data-moving-logo
-          href="#hero"
-          aria-label="Jesko Jets home"
-        >
-          <LogoWordmark />
-        </a>
-        <div className={styles.mobileHeader}>
+        <div className={styles.headerRight}>
+          <a
+            ref={bookCtaRef}
+            className={styles.bookJambo}
+            href={externalLinks.bookJambo}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="BookJambo — membuka situs pemesanan tiket di dutabahari.id (tab baru)"
+            data-book-cta
+          >
+            BookJambo
+            <ArrowRightIcon className={styles.bookJamboArrow} style={{ transform: "rotate(-45deg)" }} />
+          </a>
           <button
-            className={styles.menuButton}
             type="button"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            className={styles.menuButton}
+            aria-label={menuOpen ? "Tutup menu" : "Buka menu"}
             aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((current) => !current)}
+            onClick={() => setMenuOpen((v) => !v)}
           >
             <MenuIcon />
           </button>
         </div>
       </header>
+
       {menuOpen && (
-        <div className={styles.mobileMenu} role="dialog" aria-modal="true" aria-label="Navigation">
-          <nav aria-label="Mobile">
-            {navigation.map((item) => (
-              <a href={item.href} onClick={() => setMenuOpen(false)} key={item.href}>{item.label}</a>
+        <div className={styles.mobileMenu} role="dialog" aria-modal="true" aria-label="Navigasi">
+          <div className={styles.mobileMenuTop}>
+            <button
+              type="button"
+              className={styles.mobileMenuClose}
+              aria-label="Tutup menu"
+              onClick={() => setMenuOpen(false)}
+            >
+              <CloseIcon />
+            </button>
+          </div>
+          <ul className={styles.mobileMenuList}>
+            {primaryNav.map((item, index) => (
+              <li className={styles.mobileMenuItem} key={item.href}>
+                <span className={styles.mobileMenuNumber}>{String(index + 1).padStart(2, "0")}</span>
+                <Link href={item.href} className={styles.mobileMenuLink} onClick={() => setMenuOpen(false)}>
+                  {item.label}
+                </Link>
+              </li>
             ))}
-            <a href={"mailto:" + contact.email}>{contact.email}</a>
-            <a href={contact.phoneHref}>{contact.phoneLabel}</a>
-          </nav>
+          </ul>
+          <div className={styles.mobileMenuActions}>
+            <Link href="/permintaan-informasi-bisnis" className={styles.ctaSecondary} style={{ color: "var(--foam)" }} onClick={() => setMenuOpen(false)}>
+              Permintaan Informasi Bisnis
+            </Link>
+            <a
+              className={styles.bookJambo}
+              href={externalLinks.bookJambo}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="BookJambo — membuka situs pemesanan tiket di dutabahari.id (tab baru)"
+            >
+              BookJambo
+              <ArrowRightIcon className={styles.bookJamboArrow} style={{ transform: "rotate(-45deg)" }} />
+            </a>
+          </div>
         </div>
       )}
     </>

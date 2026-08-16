@@ -24,8 +24,6 @@ it("exposes each measured hero layer without a duplicate window logo", () => {
   expect(container.querySelector("[data-hero-content]")).not.toBeNull();
   expect(container.querySelector("[data-hero-sky]")).not.toBeNull();
   expect(container.querySelector("[data-window-panel]")).not.toBeNull();
-  expect(container.querySelector("[data-window-knob]")).not.toBeNull();
-  expect(container.querySelector("[data-window-knob-2]")).not.toBeNull();
   expect(container.querySelector("[data-window-front-over]")).not.toBeNull();
   expect(container.querySelector(".heroWindowLogo")).toBeNull();
 });

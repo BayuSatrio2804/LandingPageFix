@@ -35,8 +35,23 @@ export function ExperienceShell({ children }: PropsWithChildren) {
     lenis.on("scroll", updateScroll);
     gsap.ticker.add(tick);
 
+    let refreshTimeout: ReturnType<typeof setTimeout> | undefined;
+    const scheduleRefresh = () => {
+      clearTimeout(refreshTimeout);
+      refreshTimeout = setTimeout(() => ScrollTrigger.refresh(), 50);
+    };
+
+    if (document.readyState === "complete") {
+      scheduleRefresh();
+    } else {
+      window.addEventListener("load", scheduleRefresh);
+    }
+    void document.fonts?.ready?.then(scheduleRefresh);
+
     return () => {
       media.removeEventListener("change", syncPreference);
+      window.removeEventListener("load", scheduleRefresh);
+      clearTimeout(refreshTimeout);
       gsap.ticker.remove(tick);
       lenis.off("scroll", updateScroll);
       lenis.destroy();

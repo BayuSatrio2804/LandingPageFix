@@ -1,4 +1,4 @@
-import type { SVGProps } from "react";
+import type { HTMLAttributes, SVGProps } from "react";
 
 type IconProps = SVGProps<SVGSVGElement>;
 
@@ -15,6 +15,48 @@ export function LogoWordmark(props: IconProps) {
       <path d="M91.099 21.4792V23.327H53.8033C54.3868 27.2656 58.2282 30.6694 70.8708 30.6694C81.8115 30.6694 85.7502 28.4326 86.4309 26.2931H91.099C90.5155 30.2804 84.8749 34.6567 70.8708 34.6567C53.463 34.6567 48.7949 28.1409 48.7949 22.2572C48.7949 14.623 56.8181 9.46875 70.5791 9.46875C84.729 9.46875 91.099 14.1854 91.099 21.4792ZM86.4309 20.0204V19.8746C86.4309 16.1304 81.7629 13.456 70.725 13.456C60.9026 13.456 55.4566 15.8387 54.0951 20.0204H86.4309Z" fill="currentColor" />
       <path d="M23.7284 34.7782C9.87014 34.7782 2.38184 29.8184 2.38184 20.531C2.38184 19.6071 2.47909 18.0997 2.57634 17.4676H7.53612C7.4875 17.9052 7.34162 19.1208 7.34162 20.3851C7.34162 26.9981 12.9335 30.3047 23.7284 30.3047C33.9883 30.3047 40.65 27.1926 40.65 18.975V2H45.9988V18.4401C45.9988 29.8184 37.0517 34.7782 23.7284 34.7782Z" fill="currentColor" />
     </svg>
+  );
+}
+
+/**
+ * Typographic placeholder wordmark — swap for the official DML vector logo
+ * once the brand kit is supplied (DESIGN.md §24 asset requirements).
+ */
+export function DmlWordmark({
+  short = false,
+  ...props
+}: HTMLAttributes<HTMLSpanElement> & { short?: boolean }) {
+  return (
+    <span
+      {...props}
+      role="img"
+      aria-label="PT Dutabahari Menara Line"
+      style={{
+        display: "inline-flex",
+        alignItems: "baseline",
+        gap: "0.35em",
+        fontFamily: "var(--font-expanded)",
+        fontWeight: 500,
+        letterSpacing: "-0.02em",
+        lineHeight: 1,
+      }}
+    >
+      <span style={{ fontSize: "1.15em" }}>DML</span>
+      {!short && (
+        <span
+          style={{
+            fontFamily: "var(--font-extended)",
+            fontSize: "0.42em",
+            letterSpacing: "0.08em",
+            textTransform: "uppercase",
+            opacity: 0.72,
+            fontWeight: 500,
+          }}
+        >
+          Dutabahari Menara Line
+        </span>
+      )}
+    </span>
   );
 }
 
@@ -38,6 +80,17 @@ export function PlaneIcon(props: IconProps) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" {...props}>
       <path d="m15.053 14-5.053 8H8l2.526-8h-5.36L3.5 17H2l1-4.5L2 8h1.5l1.667 3h5.36L8 3h2l5.053 8H20.5a1.5 1.5 0 0 1 0 3h-5.447Z" fill="currentColor" />
+    </svg>
+  );
+}
+
+export function ShipIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" {...props}>
+      <path
+        d="M5 11V4h3V2h2v2h4V2h2v2h3v7l1.2.4a1 1 0 0 1 .66 1.22l-1.3 4.55A5 5 0 0 1 15.05 21H8.95a5 5 0 0 1-4.8-3.83l-1.3-4.55a1 1 0 0 1 .66-1.22L5 11Zm2-5v4.28l5-1.67 5 1.67V6H7Zm5 4.7-6.98 2.33.98 3.43A3 3 0 0 0 8.95 19h6.1a3 3 0 0 0 2.95-2.54l.98-3.43L12 10.7Z"
+        fill="currentColor"
+      />
     </svg>
   );
 }

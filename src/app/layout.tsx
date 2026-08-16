@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { SiteHeader } from "@/components/layout/SiteHeader";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { CustomCursor } from "@/components/motion/CustomCursor";
 import "./globals.css";
 
 const extended = localFont({
@@ -28,19 +31,24 @@ const expanded = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://jeskojets.com"),
-  title: "Jesko Jets",
+  metadataBase: new URL("https://dutabahari-menara-line.example"),
+  title: {
+    default: "PT Dutabahari Menara Line",
+    template: "%s — PT Dutabahari Menara Line",
+  },
   description:
-    "Private aviation with worldwide reach, tailored around your comfort, privacy, and schedule.",
+    "PT Dutabahari Menara Line — transportasi laut untuk distribusi oil & fuel dan perjalanan Ro-Ro yang aman dan terhubung, beroperasi dari Banjarmasin sejak 1985.",
   icons: {
+    // TODO: ganti dengan favicon resmi DML begitu brand kit tersedia
     icon: "/seo/favicon-32.png",
     apple: "/seo/apple-touch-icon.png",
   },
   openGraph: {
-    title: "Jesko Jets",
+    title: "PT Dutabahari Menara Line",
     description:
-      "Private aviation with worldwide reach, tailored around your comfort, privacy, and schedule.",
-    images: ["/seo/open-graph.avif"],
+      "Transportasi laut untuk distribusi oil & fuel dan perjalanan Ro-Ro yang aman dan terhubung.",
+    // TODO: ganti dengan OG image art-directed resmi (DESIGN.md §22)
+    images: ["/assets/dml/hero-bisnis-kami.webp"],
     type: "website",
   },
 };
@@ -48,10 +56,15 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
+      lang="id"
       className={`${extended.variable} ${expanded.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        <CustomCursor />
+        <SiteHeader />
+        {children}
+        <SiteFooter />
+      </body>
     </html>
   );
 }

@@ -1,38 +1,70 @@
-import type { SiteContent } from "@/types/site";
-import styles from "@/components/experience/experience.module.css";
+import Link from "next/link";
+import { ArrowRightIcon } from "@/components/icons";
+import { businessLines, offices, siteMeta } from "@/content/dml-content";
+import { externalLinks } from "@/lib/external-links";
+import { Reveal } from "@/components/motion/Reveal";
+import styles from "@/components/dml/dml.module.css";
 
-function FooterLink({ href, children }: { href: string; children: string }) {
-  return (
-    <a className={styles.footerLink} href={href}>
-      <span className={styles.footerHoverCopy}>
-        <span>{children}</span>
-        <span aria-hidden="true">{children}</span>
-      </span>
-    </a>
-  );
-}
+export function SiteFooter() {
+  const year = new Date().getFullYear();
 
-export function SiteFooter({ contact }: { contact: SiteContent["contact"] }) {
   return (
-    <footer id="contact" className={styles.footer}>
-      <div className={styles.footerGrid}>
-        <h3 className={styles.footerStatement}>{contact.statement}</h3>
-        <div className={styles.footerRight}>
-          <div className={styles.footerContacts}>
-            <FooterLink href={"mailto:" + contact.email}>{contact.email}</FooterLink>
-            <FooterLink href={contact.phoneHref}>{contact.phoneLabel}</FooterLink>
-          </div>
-          <div className={styles.footerInquiry}>
-            <span aria-hidden="true" />
-            <h4>FOR<br />INQUIRIES</h4>
-          </div>
+    <footer className={styles.footer}>
+      <Reveal as="div" className={styles.footerGrid}>
+        <div>
+          <h3 className={styles.footerStatement}>
+            Dua layanan. Satu standar operasi.
+          </h3>
+          <p style={{ color: "rgba(242,244,241,0.72)", fontSize: "0.92rem", maxWidth: "42ch", lineHeight: 1.55 }}>
+            {siteMeta.companyName} — transportasi laut untuk oil &amp; fuel dan perjalanan Ro-Ro,
+            beroperasi dari {siteMeta.baseCity} sejak {siteMeta.foundedYear}.
+          </p>
         </div>
-      </div>
+
+        <div className={styles.footerCol}>
+          <h4>Bisnis Kami</h4>
+          <ul>
+            {businessLines.map((line) => (
+              <li key={line.slug}>
+                <Link href={line.href}>{line.label}</Link>
+              </li>
+            ))}
+            <li>
+              <a href={externalLinks.bookJambo} target="_blank" rel="noopener noreferrer">
+                BookJambo (dutabahari.id)
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div className={styles.footerCol}>
+          <h4>Perusahaan</h4>
+          <ul>
+            <li><Link href="/tentang-kami">Tentang Kami</Link></li>
+            <li><Link href="/kontak">Kontak</Link></li>
+            <li><Link href="/permintaan-informasi-bisnis">Permintaan Informasi Bisnis</Link></li>
+          </ul>
+          <h4 style={{ marginTop: 24 }}>Kantor</h4>
+          <ul>
+            {offices.map((office) => (
+              <li key={office.label} style={{ color: "rgba(242,244,241,0.6)", fontSize: "0.9rem" }}>
+                {office.address}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Reveal>
+
       <div className={styles.footerBottom}>
-        <span>©2026 JESKO JETS.<br className={styles.mobileBreak} /> ALL RIGHTS RESERVED</span>
-        <a href={contact.privacyHref} target="_blank" rel="noreferrer">Privacy Policy</a>
-        <span>MADE BY</span>
-        <a href={contact.agencyHref} target="_blank" rel="noreferrer">THE FIRST THE LAST</a>
+        <span>©{year} {siteMeta.companyName.toUpperCase()}. SELURUH HAK CIPTA DILINDUNGI.</span>
+        <a
+          href={externalLinks.bookJambo}
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{ display: "inline-flex", alignItems: "center", gap: 6 }}
+        >
+          BookJambo <ArrowRightIcon style={{ width: 10, height: 10, transform: "rotate(-45deg)" }} />
+        </a>
       </div>
     </footer>
   );

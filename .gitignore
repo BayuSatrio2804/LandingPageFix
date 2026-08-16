@@ -41,3 +41,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# reference/source material, not part of the site (large, not for version control)
+/Aset 1/
+/Aset 2/
+/Aset 3/
+/Aset 4/
+/DML Vessel/
+/Consumer_API_Documentation*.md

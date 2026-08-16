@@ -21,12 +21,13 @@ export const JESKO_MOTION = Object.freeze({
     planeYPercent: frozenTuple(0, -15),
     planeMask: frozenTuple("100% 150%", "100% 0%"),
     blueprintMask: frozenTuple("100% 0%", "100% 150%"),
-    blueprintMaskY: frozenTuple("200%", "50%"),
+    blueprintMaskY: frozenTuple("200%", "70%"),
   }),
   global: Object.freeze({
     wrapperYPercent: frozenTuple(135, 0),
     wrapperScale: frozenTuple(2, 1),
     globeScale: 1.58,
+    cityTickerSecondsPerItem: 3.5,
   }),
 });
 

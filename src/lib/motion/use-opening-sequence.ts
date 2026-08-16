@@ -89,18 +89,6 @@ export function useOpeningSequence(
           delay,
         )
         .fromTo(
-          "[data-window-knob]",
-          { yPercent: 0 },
-          { yPercent: -92, duration, ease: "power4.inOut" },
-          delay,
-        )
-        .fromTo(
-          "[data-window-knob-2]",
-          { opacity: 0 },
-          { opacity: 1, duration, ease: "power4.inOut" },
-          delay,
-        )
-        .fromTo(
           "[data-window-front-over]",
           { opacity: 1 },
           { opacity: 0, duration, ease: "power4.inOut" },

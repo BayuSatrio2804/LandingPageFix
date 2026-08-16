@@ -1,16 +1,46 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fff8ed;
-  --foreground: #312726;
-  --cream: #fff8ed;
-  --paper: #ffffff;
-  --brown: #312726;
-  --brown-soft: #6f625e;
-  --sky: #90d7f3;
-  --line-dark: rgba(49, 39, 38, 0.28);
-  --line-light: rgba(255, 255, 255, 0.35);
+  /* DML maritime tokens — DESIGN.md §5. Draft palette, needs-approval until DML brand kit lands. */
+  --navy-950: #071b2a;
+  --navy-900: #0b2638;
+  --blue-700: #114f76;
+  --blue-500: #1d7ca9;
+  --signal: #ec6a2c;
+  --foam: #f2f4f1;
+  --paper: #fbfaf6;
+  --ink: #121719;
+  --muted: #687178;
+  --line-light: rgba(18, 23, 25, 0.16);
+  --line-dark: rgba(255, 255, 255, 0.22);
+  --success: #18794e;
+  --warning: #9a6700;
+  --error: #b42318;
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+
+  --type-hero: clamp(4rem, 10vw, 10rem);
+  --type-h1-inner: clamp(3.25rem, 7.5vw, 7.5rem);
+  --type-h2: clamp(2.6rem, 5.5vw, 5.75rem);
+  --type-h3: clamp(1.75rem, 3vw, 3.25rem);
+  --type-body-lg: clamp(1.125rem, 1.35vw, 1.4rem);
+  --type-body: clamp(1rem, 1.05vw, 1.125rem);
+  --type-label: clamp(0.7rem, 0.72vw, 0.8rem);
+
+  --dml-gutter: clamp(20px, 2.5vw, 48px);
+  --dml-col-gap: clamp(12px, 1.4vw, 24px);
+  --dml-section-gap: clamp(96px, 14vw, 240px);
+
   --page-gutter: 6.667vw;
+}
+
+.dml-custom-cursor[data-hover="true"] {
+  width: 44px;
+  height: 44px;
+  margin-top: -22px;
+  margin-left: -22px;
+  background-color: rgba(236, 106, 44, 0.9);
 }
 
 @theme inline {

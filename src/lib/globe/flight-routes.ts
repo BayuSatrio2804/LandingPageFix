@@ -1,4 +1,6 @@
-const ROUTE_COLOR = "#7A716E" as const;
+import { PORT_COORDINATES } from "@/lib/globe/port-coordinates";
+
+const ROUTE_COLOR = "#EC6A2C" as const;
 
 export interface GlobeRoute {
   startLat: number;
@@ -34,4 +36,22 @@ export function createRoutePoints(routes: GlobeRoute[]): GlobePoint[] {
     { lat: route.startLat, lng: route.startLng },
     { lat: route.endLat, lng: route.endLng },
   ]);
+}
+
+export function createRoutesFromPairs(pairs: { from: string; to: string }[]): GlobeRoute[] {
+  return pairs.flatMap((pair) => {
+    const start = PORT_COORDINATES[pair.from];
+    const end = PORT_COORDINATES[pair.to];
+    if (!start || !end) return [];
+
+    return [
+      {
+        startLat: start.lat,
+        startLng: start.lng,
+        endLat: end.lat,
+        endLng: end.lng,
+        color: [ROUTE_COLOR, ROUTE_COLOR] as [typeof ROUTE_COLOR, typeof ROUTE_COLOR],
+      },
+    ];
+  });
 }

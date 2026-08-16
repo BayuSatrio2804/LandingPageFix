@@ -1,38 +1,44 @@
-"use client";
-
-import { useCallback, useState } from "react";
 import { ExperienceShell } from "@/components/experience/ExperienceShell";
-import { SiteHeader } from "@/components/layout/SiteHeader";
-import { BookingOverlay } from "@/components/overlays/BookingOverlay";
-import { AboutSection } from "@/components/sections/AboutSection";
-import { BenefitsSection } from "@/components/sections/BenefitsSection";
+import {
+  AboutPreviewSection,
+  BusinessLinesSection,
+  ClosingConversionSection,
+  CompanyTreePreviewSection,
+  OperationalPrinciplesSection,
+  PositioningSection,
+} from "@/components/sections/BerandaSections";
 import { FleetJourney } from "@/components/sections/FleetJourney";
-import { FlightDataStrip } from "@/components/sections/FlightDataStrip";
 import { GlobalJourney } from "@/components/sections/GlobalJourney";
 import { HeroJourney } from "@/components/sections/HeroJourney";
 import { TransitionLayer } from "@/components/transitions/TransitionLayer";
-import type { SiteContent } from "@/types/site";
+import { heroContent } from "@/content/dml-content";
 import styles from "@/components/experience/experience.module.css";
 
-export function HomeExperience({ content }: { content: SiteContent }) {
-  const [bookingOpen, setBookingOpen] = useState(false);
-  const openBooking = useCallback(() => setBookingOpen(true), []);
-  const closeBooking = useCallback(() => setBookingOpen(false), []);
+interface HomeExperienceProps {
+  fleetCount?: number;
+  fleetNames?: string[];
+  cities?: string[];
+  routePairs?: { from: string; to: string }[];
+}
+
+export function HomeExperience({ fleetCount, fleetNames, cities, routePairs }: HomeExperienceProps) {
+  const factTitle = fleetCount ? `${fleetCount} Armada` : undefined;
 
   return (
     <ExperienceShell>
-      <div data-barba="wrapper" className={styles.experience}>
+      <div className={styles.experience}>
         <TransitionLayer />
-        <SiteHeader navigation={content.navigation} contact={content.contact} />
-        <main data-barba="container" data-barba-namespace="home">
-          <HeroJourney content={content.hero} onBook={openBooking} />
-          <AboutSection content={content.about} />
-          <FleetJourney aircraft={content.aircraft} />
-          <BenefitsSection benefits={content.benefits} />
-          <FlightDataStrip content={content.flightData} />
-          <GlobalJourney content={content.global} contact={content.contact} />
+        <main>
+          <HeroJourney content={heroContent} />
+          <PositioningSection />
+          <BusinessLinesSection />
+          <FleetJourney fleetCount={fleetCount} fleetNames={fleetNames} />
+          <GlobalJourney cities={cities} factTitle={factTitle} routePairs={routePairs} />
+          <AboutPreviewSection />
+          <CompanyTreePreviewSection />
+          <OperationalPrinciplesSection />
+          <ClosingConversionSection />
         </main>
-        <BookingOverlay open={bookingOpen} onClose={closeBooking} />
       </div>
     </ExperienceShell>
   );

@@ -7,18 +7,23 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import styles from "@/components/experience/experience.module.css";
 import { AircraftSpecs } from "@/components/sections/AircraftSpecs";
+import { fleetOverview } from "@/content/dml-content";
 import { JESKO_MOTION } from "@/lib/motion/jesko-motion";
 import { prefersReducedMotion } from "@/lib/motion/reduced-motion";
-import type { SiteContent } from "@/types/site";
 
-export function FleetJourney({ aircraft }: { aircraft: SiteContent["aircraft"] }) {
+interface FleetJourneyProps {
+  fleetCount?: number;
+  fleetNames?: string[];
+}
+
+export function FleetJourney({ fleetCount, fleetNames }: FleetJourneyProps) {
   const root = useRef<HTMLElement>(null);
 
   useLayoutEffect(() => {
     if (!root.current) return;
 
     if (prefersReducedMotion()) {
-      gsap.set("[data-fleet-intro], [data-plane-mask]", { autoAlpha: 0 });
+      gsap.set("[data-fleet-intro], [data-plane-mask], [data-jet]", { autoAlpha: 0 });
       gsap.set("[data-spec-scene]", { autoAlpha: 1, yPercent: 0 });
       gsap.set("[data-blueprint-mask]", {
         "--mask-size": JESKO_MOTION.fleet.blueprintMask[1],
@@ -100,6 +105,21 @@ export function FleetJourney({ aircraft }: { aircraft: SiteContent["aircraft"] }
       );
 
       gsap.fromTo(
+        "[data-jet]",
+        { opacity: 1 },
+        {
+          opacity: 0,
+          ease: "none",
+          scrollTrigger: {
+            trigger: root.current,
+            start: "80% bottom",
+            end: "92% bottom",
+            scrub: true,
+          },
+        },
+      );
+
+      gsap.fromTo(
         "[data-blueprint-mask]",
         {
           "--mask-size": JESKO_MOTION.fleet.blueprintMask[0],
@@ -111,7 +131,7 @@ export function FleetJourney({ aircraft }: { aircraft: SiteContent["aircraft"] }
           ease: "none",
           scrollTrigger: {
             trigger: root.current,
-            start: "85% bottom",
+            start: "88% bottom",
             end: "bottom bottom",
             scrub: true,
           },
@@ -147,26 +167,30 @@ export function FleetJourney({ aircraft }: { aircraft: SiteContent["aircraft"] }
           <img
             data-plane-mask
             className={styles.jetImage}
-            src="/assets/fleet/gulfstream-650er.webp"
-            alt="Jet Gulfstream 650ER"
+            src={fleetOverview.heroImage}
+            alt={fleetOverview.heroAlt}
           />
         </div>
       </div>
       <div className={styles.fleetStage}>
         <div className={styles.fleetLightBackground} data-light-bg />
-        <h2 className={styles.fleetLegacy} data-legacy-title>{aircraft.eyebrow}</h2>
+        <h2 className={styles.fleetLegacy} data-legacy-title>{fleetOverview.eyebrow}</h2>
         <div className={styles.fleetIntro} data-fleet-intro data-jet-wrapper>
           <div className={styles.fleetLuxuryTitle} data-luxury-title>
-            <span>Fly in</span>
-            <span>Luxury</span>
+            <span>Armada</span>
+            <span>Ro-Ro</span>
           </div>
-          <h3 className={styles.fleetSubtitle}>Luxury<br />that moves<br />with you</h3>
+          <h3 className={styles.fleetSubtitle}>
+            {fleetOverview.subtitle.split("\n").map((line) => (
+              <span key={line}>{line}<br /></span>
+            ))}
+          </h3>
           <div className={styles.fleetCopy}>
-            <div><p className={styles.model}>GULFSTREAM</p></div>
-            <div><p className={styles.model}>650ER</p><p>{aircraft.description}</p></div>
+            <div><p className={styles.model}>{fleetOverview.modelLabel}</p></div>
+            <div><p className={styles.model}>{fleetOverview.modelLine}</p><p>{fleetOverview.description}</p></div>
           </div>
         </div>
-        <AircraftSpecs aircraft={aircraft} embedded />
+        <AircraftSpecs embedded fleetCount={fleetCount} fleetNames={fleetNames} />
       </div>
     </section>
   );

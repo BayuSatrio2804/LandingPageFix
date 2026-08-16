@@ -4,11 +4,12 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Color } from "three";
 
 import styles from "@/components/experience/experience.module.css";
-import { createFlightRoutes, createRoutePoints } from "@/lib/globe/flight-routes";
+import { createFlightRoutes, createRoutePoints, type GlobeRoute } from "@/lib/globe/flight-routes";
 
 export interface JetGlobeProps {
   reducedMotion?: boolean;
   fallbackSrc?: string;
+  routes?: GlobeRoute[];
 }
 
 const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
@@ -31,6 +32,7 @@ function seededRandom(seed = 650): () => number {
 export function JetGlobe({
   reducedMotion = false,
   fallbackSrc = "/assets/global/globe.webp",
+  routes: customRoutes,
 }: JetGlobeProps) {
   const container = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(false);
@@ -56,7 +58,7 @@ export function JetGlobe({
     let disposed = false;
     let observer: ResizeObserver | undefined;
     let destroy: (() => void) | undefined;
-    const routes = createFlightRoutes(10, seededRandom());
+    const routes = customRoutes && customRoutes.length > 0 ? customRoutes : createFlightRoutes(10, seededRandom());
     const points = createRoutePoints(routes);
 
     void import("globe.gl")
@@ -69,15 +71,15 @@ export function JetGlobe({
           .showAtmosphere(false)
           .arcsData(routes)
           .arcColor("color")
-          .arcStroke(0.5)
+          .arcStroke(2)
           .arcDashLength(0.6)
           .arcDashGap(0.2)
           .arcDashAnimateTime(8000)
           .arcsTransitionDuration(0)
           .pointsData(points)
-          .pointColor(() => "#7A716E")
+          .pointColor(() => "#EC6A2C")
           .pointAltitude(0)
-          .pointRadius(0.5)
+          .pointRadius(1)
           .pointResolution(8)
           .pointsTransitionDuration(0);
 
@@ -130,7 +132,7 @@ export function JetGlobe({
       destroy?.();
       observer?.disconnect();
     };
-  }, [staticMode]);
+  }, [staticMode, customRoutes]);
 
   if (staticMode || failed) {
     return <img className={styles.globeFallback} src={fallbackSrc} alt="Global flight network" />;

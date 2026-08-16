@@ -3,20 +3,27 @@
 import { useLayoutEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Link from "next/link";
 
 import styles from "@/components/experience/experience.module.css";
-import { PlaneIcon } from "@/components/icons";
 import { LottieMark } from "@/components/lottie/LottieMark";
+import { ShipIcon } from "@/components/icons";
 import { JESKO_MOTION } from "@/lib/motion/jesko-motion";
 import { prefersReducedMotion } from "@/lib/motion/reduced-motion";
-import type { SiteContent } from "@/types/site";
 
-interface HeroJourneyProps {
-  content: SiteContent["hero"];
-  onBook(): void;
+export interface HeroJourneyContent {
+  leftTitle: string;
+  rightTitle: string;
+  body: string;
+  ctaLabel: string;
+  ctaHref: string;
 }
 
-export function HeroJourney({ content, onBook }: HeroJourneyProps) {
+interface HeroJourneyProps {
+  content: HeroJourneyContent;
+}
+
+export function HeroJourney({ content }: HeroJourneyProps) {
   const root = useRef<HTMLElement>(null);
 
   useLayoutEffect(() => {
@@ -29,6 +36,9 @@ export function HeroJourney({ content, onBook }: HeroJourneyProps) {
       });
       gsap.set("[data-hero-content]", { scale: JESKO_MOTION.hero.contentScale[1] });
       gsap.set("[data-hero-sky]", { y: JESKO_MOTION.hero.skyY[1] });
+      root.current
+        .querySelector<HTMLVideoElement>("[data-hero-sky]")
+        ?.pause();
       return;
     }
 
@@ -77,10 +87,10 @@ export function HeroJourney({ content, onBook }: HeroJourneyProps) {
 
   useLayoutEffect(() => {
     const button = root.current?.querySelector("[data-booking-cta]");
-    const global = document.querySelector("#global");
+    const closing = document.querySelector("#beranda-closing");
     if (
       !button ||
-      !global ||
+      !closing ||
       prefersReducedMotion() ||
       window.matchMedia("(max-width: 991px)").matches
     ) return;
@@ -93,7 +103,7 @@ export function HeroJourney({ content, onBook }: HeroJourneyProps) {
         y: -239.5,
         ease: "none",
         scrollTrigger: {
-          trigger: global,
+          trigger: closing,
           start: "top top",
           end: "bottom bottom",
           scrub: true,
@@ -106,12 +116,18 @@ export function HeroJourney({ content, onBook }: HeroJourneyProps) {
   }, []);
 
   return (
-    <section ref={root} id="hero" className={styles.hero + " hero_scroll-area"}>
-      <img
+    <section ref={root} id="hero" className={styles.hero + " hero_scroll-area"} data-header-theme="dark">
+      <video
         data-hero-sky
         className={styles.heroSky}
-        src="/assets/hero/sky-hero.webp"
-        alt=""
+        src="/assets/hero/sky-hero.mp4"
+        poster="/assets/hero/sky-hero.webp"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        aria-hidden="true"
       />
       <div className={styles.heroStage}>
         <div className={styles.heroContent} data-hero-content>
@@ -122,12 +138,11 @@ export function HeroJourney({ content, onBook }: HeroJourneyProps) {
             {content.rightTitle}
           </h2>
           <div data-hero-support className={styles.heroSupport}>
-            <h2>{content.kicker}</h2>
-            <p>{content.description}</p>
+            <p>{content.body}</p>
           </div>
-          <a data-hero-scroll className={styles.scrollCue} href="#about">
+          <a data-hero-scroll className={styles.scrollCue} href="#beranda-positioning">
             <LottieMark src="/assets/lottie/scroll-icon.json" label="Scroll down" />
-            <span>Scroll down</span><span>To start the journey</span>
+            <span>Scroll down</span><span>Jelajahi Dutabahari Menara Line</span>
           </a>
         </div>
         <div className={styles.heroShade} />
@@ -137,38 +152,26 @@ export function HeroJourney({ content, onBook }: HeroJourneyProps) {
             data-window-panel
             className={styles.heroFront}
             src="/assets/hero/hero-front.webp"
-            alt="Jet cabin window"
-          />
-          <img
-            data-window-knob
-            className={styles.heroKnob}
-            src="/assets/hero/window-knob.webp"
-            alt=""
-          />
-          <img
-            data-window-knob-2
-            className={styles.heroKnob + " " + styles.heroKnobSecond}
-            src="/assets/hero/window-knob-2.webp"
-            alt=""
+            alt="Ship porthole"
           />
           <img
             data-window-front-over
             className={styles.heroFrontOver}
-            src="/assets/hero/hero-front-over.webp"
+            src="/assets/hero/hero-front-over.svg"
             alt=""
           />
         </div>
       </div>
-      <button data-booking-cta className={styles.bookingButton} type="button" onClick={onBook}>
+      <Link href={content.ctaHref} data-booking-cta className={styles.bookingButton}>
         <span className={styles.bookingButtonLabel}>
-          <span>Book the Flight</span>
-          <span aria-hidden="true">Book the Flight</span>
+          <span>{content.ctaLabel}</span>
+          <span aria-hidden="true">{content.ctaLabel}</span>
         </span>
         <span className={styles.bookingButtonIcon}>
-          <span><PlaneIcon /></span>
-          <span aria-hidden="true"><PlaneIcon /></span>
+          <span><ShipIcon /></span>
+          <span aria-hidden="true"><ShipIcon /></span>
         </span>
-      </button>
+      </Link>
     </section>
   );
 }
